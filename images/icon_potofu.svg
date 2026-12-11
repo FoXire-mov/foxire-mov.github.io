@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="POTOFU">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <path d="M24 46V18h11.5c6.8 0 11 3.8 11 9.6 0 5.9-4.2 9.7-11 9.7H24" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="47" cy="47" r="3.2" fill="#ff004c"/>
+</svg>

@@ -10,7 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
         menuBtn.addEventListener('click', () => {
             menuBtn.classList.toggle('active');
             spNav.classList.toggle('active');
-            document.body.style.overflow = spNav.classList.contains('active') ? 'hidden' : 'auto';
+            const isOpen = spNav.classList.contains('active');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            menuBtn.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+            document.body.style.overflow = isOpen ? 'hidden' : 'auto';
         });
     }
 
@@ -120,10 +123,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (item.url) topicElement.href = item.url;
                     topicElement.className = 'topics-item';
                     
-                    topicElement.innerHTML = `
-                        <div class="topics-date">${item.date}</div>
-                        <div class="topics-content">${item.content}</div>
-                    `;
+                    const dateElement = document.createElement('div');
+                    dateElement.className = 'topics-date';
+                    dateElement.textContent = item.date;
+                    const contentElement = document.createElement('div');
+                    contentElement.className = 'topics-content';
+                    contentElement.textContent = item.content;
+                    topicElement.append(dateElement, contentElement);
                     
                     topicsList.appendChild(topicElement);
                 });
@@ -135,16 +141,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-function copyEmail() {
+async function copyEmail() {
     const email = "foxire.editor@gmail.com";
-    navigator.clipboard.writeText(email).then(() => {
-        // コピー成功時の演出
-        const status = document.getElementById('copy-status');
-        status.style.display = 'inline';
-        setTimeout(() => {
-            status.style.display = 'none';
-        }, 2000); // 2秒後にCopied!を消す
-        
-        alert("メールアドレスをコピーしました！"); // 簡易通知
-    });
+    const status = document.getElementById('copy-status');
+    try {
+        await navigator.clipboard.writeText(email);
+        if (status) {
+            status.textContent = 'Copied!';
+            status.style.display = 'inline';
+            setTimeout(() => { status.style.display = 'none'; }, 2000);
+        }
+    } catch (error) {
+        if (status) {
+            status.textContent = email;
+            status.style.display = 'inline';
+        }
+    }
 }

@@ -670,3 +670,19 @@ body {
     color: #000;
     border-color: #fff;
 }
+
+/* ============================================================
+   14. 小さな改善（ヒーロー導線・フォーカス・縦動画）
+   ============================================================ */
+.hero-actions { display: flex; justify-content: center; gap: 16px; margin-top: 36px; flex-wrap: wrap; }
+.hero-btn { display: inline-block; padding: 14px 38px; border: 1px solid rgba(255,255,255,0.8); color: #fff; text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.25em; transition: 0.3s; }
+.hero-btn:hover { background: #fff; color: #000; }
+.hero-btn-primary { background: #ff004c; border-color: #ff004c; }
+.hero-btn-primary:hover { background: #fff; border-color: #fff; color: #000; }
+.work-thumbnail.is-vertical { padding-top: 56.25%; }
+.work-thumbnail.is-vertical img { object-position: center; }
+.video-wrapper iframe { border: 0; }
+a:focus-visible, button:focus-visible { outline: 2px solid #ff004c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
