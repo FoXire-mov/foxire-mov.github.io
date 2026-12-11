@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="映像制作 FoXireの公式ホームページ。VTuber・歌ってみたMVなどの映像制作実績とご依頼案内。">
+    <link rel="icon" href="images/HPlogo.png">
     <title>FoXire | Creative Video Production</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <meta property="og:title" content="HOME | FoXire">
     <meta property="og:description" content="映像制作 FoXireのHP">
-    <meta property="og:type" content="article">
+    <meta property="og:type" content="website">
     <meta property="og:url" content="https://foxire-mov.github.io/index.html">
     <meta property="og:image" content="https://foxire-mov.github.io/images/ogp-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +32,7 @@
                 </ul>
             </nav>
 
-            <button class="menu-btn" id="menu-btn">
+            <button class="menu-btn" id="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="sp-nav">
                 <span></span>
                 <span></span>
             </button>
@@ -53,77 +55,40 @@
             <div class="hero-content">
                 <h1>FoXire</h1>
                 <p>Visualizing Your Sound.</p>
+                <div class="hero-actions">
+                    <a href="works.html" class="hero-btn">WORKS</a>
+                    <a href="request.html" class="hero-btn hero-btn-primary">REQUEST</a>
+                </div>
             </div>
         </section>
 
         <section class="concept-section">
             <div class="concept-inner">
-            <img src="images/concept-text.png" alt="Concept Message" class="concept-text">
+            <img src="images/concept-text.png" alt="FoXire コンセプトメッセージ" class="concept-text">
             </div>
         </section>
 
-    <section class="topics-section">
-    <div class="container">
-        <h2 class="section-title">TOPICS</h2>
+    <section class="topics-section" id="topics">
+        <div class="container">
+            <h2 class="section-title">TOPICS</h2>
             <div class="topics-list">
-            <p style="text-align:center; color:#666;">Loading topics...</p>
-
-                    <!--<div class="topics-item coming-soon">
-                        <div class="topics-date">2026.??.??</div>
-                        <div class="topics-content">(Coming Soon...)</div>
-                    </div>
-
-                <div class="topics-item coming-soon">
-                    <div class="topics-date">2026.??.??</div>
-                    <div class="topics-content">(Coming Soon...)</div>
-                </div>
-             
-                <a href="request.html" class="topics-item">
-                    <div class="topics-date">2026.01.01</div>
-                    <div class="topics-content">新春セール実施中！</div>
-                </a>
-                
-                <a href="works.html" class="topics-item">
-                    <div class="topics-date">2026.01.01</div>
-                    <div class="topics-content">ポートフォリオ更新</div>
-                </a>
-                
-                <a href="about.html" class="topics-item">
-                    <div class="topics-date">2026.01.01</div>
-                    <div class="topics-content">クリエイター情報更新</div>
-                </a>
-
-                <a href="request.html" class="topics-item">
-                    <div class="topics-date">2026.01.01</div>
-                    <div class="topics-content">ご依頼受付中</div>
-                </a>
-
-                <div class="topics-item">
-                    <div class="topics-date">2026.01.01</div>
-                    <div class="topics-content">HP New Open.</div>
-                </div>
-                
-            </div> 
-   <!--     <div class="view-more-container">
-            <a href="news.html" class="view-more">VIEW ALL</a>
-        </div> -->
-        
-    </div> </section>
+                <p style="text-align:center; color:#666;">Loading topics...</p>
+            </div>
+        </div>
+    </section>
     </main>
-
-    <script src="js/main.js"></script>
 
     <footer class="site-footer">
     <div class="container footer-inner">
         <div class="footer-sns">
-            <a href="https://x.com/NiRo_Cam" target="_blank" class="sns-link">
+            <a href="https://x.com/NiRo_Cam" target="_blank" rel="noopener noreferrer" class="sns-link">
                 <img src="images/icon_x.png" alt="X">
             </a>
-            <a href="https://bsky.app/profile/foxire.bsky.social" target="_blank" class="sns-link">
-                <img src="images/icon_bluesky.png" alt="bluesky">
+            <a href="https://bsky.app/profile/foxire.bsky.social" target="_blank" rel="noopener noreferrer" class="sns-link">
+                <img src="images/icon_bluesky.png" alt="Bluesky">
             </a>
-            <a href="https://potofu.me/foxire" target="_blank" class="sns-link">
-                <img src="images/icon_potofu.png" alt="POTOFU">
+            <a href="https://potofu.me/foxire" target="_blank" rel="noopener noreferrer" class="sns-link">
+                <img src="images/icon_potofu.svg" alt="POTOFU">
             </a>
         </div>
 
@@ -131,9 +96,9 @@
             <p class="activity-start">Since 2023.04</p>
             <p class="footer-message">Visualizing Your Sound.</p>
         </div>
-        <p class="copyright">&copy; 2025 FoXire</p>
+        <p class="copyright">&copy; 2026 FoXire</p>
     </div>
 </footer>
-    
+    <script src="js/main.js"></script>
 </body>
 </html>
