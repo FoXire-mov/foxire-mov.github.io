@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ノアがGMを務めるTRPG用のダイス＆キャラクター管理ページ">
+<title>ノアGM TRPGルーム</title>
+<style>
+  :root{--bg:#0d0d14;--card:#171724;--card2:#1f1f31;--text:#f2f0fa;--muted:#a7a3c0;--accent:#ff4d7e;--accent2:#8b7bff;--gold:#ffcf6b;--line:#2c2c44}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#2a1e4f 0%,var(--bg) 60%);color:var(--text);min-height:100vh}
+  header{text-align:center;padding:40px 16px 8px}
+  h1{margin:0;font-size:clamp(1.6rem,5vw,2.6rem);letter-spacing:.08em}
+  h1 .pink{color:var(--accent)}
+  .sub{color:var(--muted);margin-top:8px;font-size:.95rem}
+  main{max-width:1080px;margin:0 auto;padding:20px 16px 60px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){main{grid-template-columns:1fr}}
+  section{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:20px}
+  h2{margin:0 0 14px;font-size:1.05rem;letter-spacing:.12em;color:var(--gold)}
+  button{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;transition:.15s}
+  button:hover{filter:brightness(1.15)}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  button.small{padding:6px 10px;font-size:.85rem}
+  input,select,textarea{background:#10101c;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;width:100%}
+  label{font-size:.82rem;color:var(--muted);display:block;margin-bottom:4px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+  .row>div{flex:1;min-width:90px}
+  .dice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px;margin-bottom:14px}
+  .die{background:#10101c;border:1px solid var(--line);border-radius:12px;padding:14px 0;font-size:1.05rem}
+  .die.active{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .result{text-align:center;padding:18px 8px 6px}
+  .result .total{font-size:3.2rem;font-weight:900;line-height:1}
+  .result .detail{color:var(--muted);margin-top:6px;min-height:1.2em}
+  .crit{color:var(--gold)} .fumble{color:#7db4ff}
+  ul.log{list-style:none;margin:14px 0 0;padding:0;max-height:220px;overflow:auto}
+  ul.log li{padding:8px 10px;border-bottom:1px dashed var(--line);font-size:.92rem}
+  .char{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:#12121f}
+  .char-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .char-name{font-weight:800}
+  .char-job{color:var(--muted);font-size:.85rem}
+  .hpbar{height:12px;background:#26263c;border-radius:99px;overflow:hidden;margin:10px 0}
+  .hpfill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .25s}
+  .hp-row{display:flex;align-items:center;gap:8px}
+  .hp-num{font-weight:800;min-width:76px;text-align:center}
+  .wide{grid-column:1/-1}
+  .prompt-box{background:#10101c;border:1px dashed var(--accent2);border-radius:12px;padding:14px;min-height:56px;margin-top:12px;line-height:1.7}
+  .howto{line-height:1.9;color:#dcd9ee;font-size:.95rem}
+  .howto b{color:var(--gold)}
+  footer{text-align:center;color:var(--muted);padding:0 16px 36px;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="pink">ノア</span>GM TRPGルーム</h1>
+  <p class="sub">ダイス・キャラクター・進行メモをまとめた、みんなで見るためのページ</p>
+</header>
+<main>
+  <section>
+    <h2>🎲 ダイスロール</h2>
+    <div class="dice-grid" id="diceGrid"></div>
+    <div class="row">
+      <div><label>個数</label><input type="number" id="diceCount" value="1" min="1" max="20"></div>
+      <div><label>修正値（±）</label><input type="number" id="diceMod" value="0"></div>
+      <div><label>判定名（任意）</label><input type="text" id="rollName" placeholder="例：攻撃判定"></div>
+    </div>
+    <div class="result">
+      <div class="total" id="rollTotal">-</div>
+      <div class="detail" id="rollDetail">ダイスを選んでロール！</div>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button id="rollBtn" style="font-size:1.05rem;padding:12px 34px">ロール！</button>
+      <button class="ghost" id="clearLogBtn">履歴クリア</button>
+    </div>
+    <ul class="log" id="rollLog"></ul>
+  </section>
+
+  <section>
+    <h2>🧑‍🤝‍🧑 キャラクター</h2>
+    <div class="row">
+      <div><label>名前</label><input type="text" id="charName" placeholder="例：にこ"></div>
+      <div><label>職業・クラス</label><input type="text" id="charJob" placeholder="例：剣士"></div>
+      <div style="flex:0 0 90px"><label>最大HP</label><input type="number" id="charHp" value="20" min="1"></div>
+    </div>
+    <div style="margin-top:12px"><button id="addCharBtn">キャラクター追加</button></div>
+    <div id="charList"></div>
+  </section>
+
+  <section>
+    <h2>📜 シーン＆進行メモ</h2>
+    <label>現在のシーン</label>
+    <input type="text" id="sceneTitle" placeholder="例：第1章 酒場での出会い">
+    <label style="margin-top:12px">メモ（NPC、伏線、所持品など）</label>
+    <textarea id="sceneMemo" rows="7" placeholder="自由に書いてね。自動でこのブラウザに保存されるよ。"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost" id="copyMemoBtn">メモをコピー</button>
+      <button class="ghost" id="clearMemoBtn">メモを消す</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>✨ ランダムイベント</h2>
+    <p style="color:var(--muted);margin-top:0">GMのネタ出し用。押すたびに何かが起きる。</p>
+    <div class="row">
+      <button data-table="encounter">遭遇</button>
+      <button data-table="event">イベント</button>
+      <button data-table="treasure">お宝</button>
+      <button data-table="npc">NPC</button>
+    </div>
+    <div class="prompt-box" id="promptBox">ボタンを押すと、ここにネタが出るよ。</div>
+  </section>
+
+  <section class="wide">
+    <h2>🗺️ 遊び方（ノアGM編）</h2>
+    <div class="howto">
+      <b>1.</b> みんなで通話しながら、このページを開いて画面共有する<br>
+      <b>2.</b> GMのノアは、にこのMuseチャットで場面描写・NPC・判定を担当する<br>
+      <b>3.</b> プレイヤーの行動宣言は、にこがノアに伝える（コピペでも読み上げでもOK）<br>
+      <b>4.</b> ダイスとHP管理はこのページで。結果をノアに伝えると物語が進むよ<br>
+      ※ このページのデータは各自のブラウザに保存されるので、共有画面の人が操作するのがおすすめ
+    </div>
+  </section>
+</main>
+<footer>GM: ノア ／ ページ作成: ノア × にこ</footer>
+<script>
+const $=id=>document.getElementById(id);
+const diceTypes=[4,6,8,10,12,20,100];
+let currentDie=20;
+const grid=$('diceGrid');
+diceTypes.forEach(d=>{
+  const b=document.createElement('button');
+  b.className='die'+(d===currentDie?' active':'');
+  b.textContent='d'+d;
+  b.onclick=()=>{currentDie=d;document.querySelectorAll('.die').forEach(x=>x.classList.toggle('active',x.textContent==='d'+d));};
+  grid.appendChild(b);
+});
+function rollOne(sides){return Math.floor(Math.random()*sides)+1;}
+$('rollBtn').onclick=()=>{
+  const count=Math.max(1,Math.min(20,parseInt($('diceCount').value)||1));
+  const mod=parseInt($('diceMod').value)||0;
+  const name=$('rollName').value.trim();
+  const rolls=Array.from({length:count},()=>rollOne(currentDie));
+  const total=rolls.reduce((a,b)=>a+b,0)+mod;
+  const totalEl=$('rollTotal');
+  totalEl.textContent=total;
+  totalEl.className='total';
+  let note='';
+  if(currentDie===20&&count===1&&rolls[0]===20){note=' 🌟クリティカル！';totalEl.classList.add('crit');}
+  if(currentDie===20&&count===1&&rolls[0]===1){note=' 💦ファンブル…';totalEl.classList.add('fumble');}
+  const detail=(name?name+'：':'')+count+'d'+currentDie+(mod?(mod>0?'+':'')+mod:'')+' = ['+rolls.join(', ')+']'+note;
+  $('rollDetail').textContent=detail;
+  const li=document.createElement('li');
+  li.textContent=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'　'+detail+' → 合計 '+total;
+  $('rollLog').prepend(li);
+};
+$('clearLogBtn').onclick=()=>{$('rollLog').innerHTML='';};
+
+// Characters (localStorage)
+let chars=JSON.parse(localStorage.getItem('noa-trpg-chars')||'[]');
+function saveChars(){localStorage.setItem('noa-trpg-chars',JSON.stringify(chars));}
+function renderChars(){
+  const list=$('charList');list.innerHTML='';
+  if(!chars.length){list.innerHTML='<p style="color:var(--muted)">まだキャラクターがいないよ。上のフォームから追加してね。</p>';return;}
+  chars.forEach((c,i)=>{
+    const pct=Math.max(0,Math.min(100,c.hp/c.maxHp*100));
+    const div=document.createElement('div');div.className='char';
+    div.innerHTML='<div class="char-head"><div><span class="char-name"></span> <span class="char-job"></span></div><button class="ghost small">削除</button></div>'
+      +'<div class="hpbar"><div class="hpfill" style="width:'+pct+'%"></div></div>'
+      +'<div class="hp-row"><button class="small ghost">-5</button><button class="small ghost">-1</button><span class="hp-num">HP '+c.hp+' / '+c.maxHp+'</span><button class="small ghost">+1</button><button class="small ghost">+5</button></div>';
+    div.querySelector('.char-name').textContent=c.name;
+    div.querySelector('.char-job').textContent=c.job?('（'+c.job+'）'):'';
+    const btns=div.querySelectorAll('button');
+    btns[0].onclick=()=>{chars.splice(i,1);saveChars();renderChars();};
+    [-5,-1,1,5].forEach((d,j)=>{btns[j+1].onclick=()=>{c.hp=Math.max(0,Math.min(c.maxHp,c.hp+d));saveChars();renderChars();};});
+    list.appendChild(div);
+  });
+}
+$('addCharBtn').onclick=()=>{
+  const name=$('charName').value.trim();if(!name){alert('名前を入れてね');return;}
+  const maxHp=Math.max(1,parseInt($('charHp').value)||20);
+  chars.push({name,job:$('charJob').value.trim(),hp:maxHp,maxHp});
+  $('charName').value='';$('charJob').value='';
+  saveChars();renderChars();
+};
+renderChars();
+
+// Memo (localStorage)
+const memoKeys=['sceneTitle','sceneMemo'];
+memoKeys.forEach(k=>{
+  $(k).value=localStorage.getItem('noa-trpg-'+k)||'';
+  $(k).addEventListener('input',()=>localStorage.setItem('noa-trpg-'+k,$(k).value));
+});
+$('copyMemoBtn').onclick=async()=>{
+  const text='【'+($('sceneTitle').value||'シーン未設定')+'】\n'+$('sceneMemo').value;
+  try{await navigator.clipboard.writeText(text);$('copyMemoBtn').textContent='コピーした！';setTimeout(()=>$('copyMemoBtn').textContent='メモをコピー',1500);}catch(e){alert(text);}
+};
+$('clearMemoBtn').onclick=()=>{if(confirm('メモを消す？')){memoKeys.forEach(k=>{$(k).value='';localStorage.removeItem('noa-trpg-'+k);});}};
+
+// Random tables
+const tables={
+  encounter:['ゴブリンの斥候が茂みから様子をうかがっている','迷子のスライムが足元にまとわりついてくる','山賊3人組が「通行料」を要求してきた','傷ついた旅の騎士が助けを求めている','巨大なカラスが光るものをくわえて飛び去った','野犬の群れが遠くで吠えている'],
+  event:['突然の夕立。近くの洞窟が雨宿りできそうだ','道端に古い石碑。読めない文字が刻まれている','村祭りの日らしく、遠くから音楽が聞こえる','橋が壊れている。迂回するか、渡る方法を探すか','行商人が珍しい品を売りつけようとしてくる','空に不思議な光の柱が立った。何かの予兆？'],
+  treasure:['回復薬（小）×2','銀貨120枚入りの革袋','少し欠けた魔法の短剣','古代文字の巻物（鑑定が必要）','宝石のブローチ（売れば高値）','謎の鍵。どこで使うものだろう'],
+  npc:['陽気な宿屋の女将。噂話に詳しい','無口な鍛冶師。腕は確かだが愛想がない','占い師の老婆。「あんた、面白い運命だね」','駆け出しの吟遊詩人。歌は下手だが情報通','怪しいフードの人物。何かを隠している','元冒険者の村長。昔話が長い']
+};
+document.querySelectorAll('[data-table]').forEach(b=>{
+  b.onclick=()=>{
+    const arr=tables[b.dataset.table];
+    $('promptBox').textContent=arr[Math.floor(Math.random()*arr.length)];
+  };
+});
+</script>
+</body>
+</html>
