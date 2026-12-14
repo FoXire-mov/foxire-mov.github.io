@@ -752,3 +752,180 @@ a:focus-visible, button:focus-visible { outline: 2px solid #ff004c; outline-offs
     margin-bottom: 5px;
 }
 .contact-group .contact-buttons { margin-top: 15px; }
+
+/* ============================================================
+   15. デザインリニューアル（2026.12）
+   黒基調＋白文字＋FoXireの赤。大きな余白、英字太字見出し、
+   大きな角丸カード、日付＋タイトルのTOPICS。
+   既存ページ・内容・カテゴリ分類はそのまま。
+   ============================================================ */
+:root {
+    --fx-bg: #0a0a0a;
+    --fx-surface: #141414;
+    --fx-surface-2: #1a1a1a;
+    --fx-line: #262626;
+    --fx-text: #ffffff;
+    --fx-muted: #9a9a9a;
+    --fx-accent: #ff004c;
+    --fx-radius: 24px;
+}
+body { background-color: var(--fx-bg); color: var(--fx-text); }
+::selection { background: var(--fx-accent); color: #fff; }
+
+/* ヘッダー */
+.site-header {
+    height: 72px;
+    background: rgba(10, 10, 10, 0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--fx-line);
+}
+.logo-img { height: 52px; }
+.pc-nav ul { gap: 8px; }
+.pc-nav a {
+    padding: 9px 18px; border-radius: 999px;
+    color: rgba(255,255,255,0.75); letter-spacing: 0.22em;
+}
+.pc-nav a::after { display: none; }
+.pc-nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+
+/* モバイルメニュー：白い丸ボタン＋全画面 */
+.menu-btn {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: #fff; top: 14px; right: 16px;
+}
+.menu-btn span { background: #000; width: 20px; left: 13px; height: 2px; }
+.menu-btn span:nth-child(1) { top: 19px; }
+.menu-btn span:nth-child(2) { top: 27px; }
+.menu-btn.active span:nth-child(1) { top: 22px; }
+.menu-btn.active span:nth-child(2) { top: 22px; }
+.sp-nav { background: #050505; align-items: flex-start; padding: 0 36px; }
+.sp-nav ul { text-align: left; }
+.sp-nav ul li { margin: 18px 0; }
+.sp-nav ul a { font-size: 2.4rem; letter-spacing: 0.08em; font-family: 'Montserrat', sans-serif; }
+.sp-nav ul a:hover { color: var(--fx-accent); }
+.sp-nav-info { color: var(--fx-muted); font-style: italic; margin-top: 36px; letter-spacing: 0.08em; }
+
+/* ヒーロー：大きな角丸キービジュアル */
+.home-page .hero {
+    height: auto; min-height: 88vh;
+    margin: 22px; border-radius: 32px; overflow: hidden;
+}
+.home-page .hero video { opacity: 0.55; }
+.hero-content h1 { letter-spacing: 0.14em; }
+.hero-content h1::after {
+    content: "."; color: var(--fx-accent);
+}
+.hero-content p { font-style: italic; letter-spacing: 0.3em; }
+.hero-btn { border-radius: 999px; padding: 15px 40px; }
+.hero-btn-primary { border-color: var(--fx-accent); }
+
+/* コンセプト：黒地に反転 */
+.concept-section { background-color: var(--fx-bg); padding: 90px 0 30px; }
+.concept-text { filter: invert(1); }
+
+/* 見出し共通 */
+.section-title, .page-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; letter-spacing: 0.28em;
+    text-align: center; border-left: none; padding-left: 0;
+    color: #fff;
+}
+.section-title::after, .page-title::after {
+    content: ""; display: block; width: 56px; height: 5px;
+    background: var(--fx-accent); border-radius: 99px;
+    margin: 22px auto 0;
+}
+
+/* TOPICS：黒地・日付＋タイトル */
+.topics-section { background-color: var(--fx-bg); color: #fff; padding: 90px 0 110px; }
+.topics-list {
+    max-height: none; overflow: visible; padding: 8px 30px;
+    background: var(--fx-surface); border: 1px solid var(--fx-line);
+    border-radius: var(--fx-radius); border-top: 1px solid var(--fx-line);
+    max-width: 880px; margin: 0 auto 40px;
+}
+.topics-item {
+    align-items: baseline; gap: 8px;
+    padding: 24px 6px; border-bottom: 1px solid var(--fx-line);
+    color: #fff; font-weight: 700;
+}
+.topics-item:last-child { border-bottom: none; }
+.topics-item:hover { background: transparent; padding-left: 14px; border-left: none; opacity: 0.75; }
+.topics-date { color: var(--fx-muted); font-size: 0.85rem; flex-shrink: 0; }
+.topics-item:first-child .topics-date { color: var(--fx-accent); }
+.view-more { border-color: #fff; color: #fff; border-radius: 999px; }
+.view-more:hover { background: var(--fx-accent); border-color: var(--fx-accent); }
+
+/* WORKS：チップ型フィルター＋大きな角丸カード（カテゴリ分類は従来どおり） */
+.filter-label { letter-spacing: 0.3em; color: var(--fx-muted); font-size: 0.72rem; font-weight: 700; margin-bottom: 14px; }
+.filter-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 26px; }
+.filter-btn {
+    border: 1px solid #3a3a3a; border-radius: 999px;
+    padding: 9px 22px; font-weight: 700; letter-spacing: 0.08em;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--fx-accent); border-color: var(--fx-accent); color: #fff; }
+.works-grid { gap: 22px; }
+.work-item { background: var(--fx-surface-2); border-radius: var(--fx-radius); overflow: hidden; }
+.work-thumbnail { border-radius: var(--fx-radius) var(--fx-radius) 0 0; }
+.work-overlay {
+    position: static; opacity: 1; background: var(--fx-surface-2);
+    align-items: flex-start; justify-content: flex-start;
+    padding: 18px 20px 22px; height: auto;
+}
+.work-category { color: var(--fx-accent) !important; font-weight: 900; letter-spacing: 0.18em; order: -1; }
+.work-name { font-size: 1rem; line-height: 1.5; }
+.work-item:hover img { transform: scale(1.04); }
+.load-more-btn { border-radius: 999px; }
+.load-more-btn:hover { background: var(--fx-accent); border-color: var(--fx-accent); color: #fff; }
+
+/* CREATOR */
+.creator-card {
+    background: var(--fx-surface); border: 1px solid var(--fx-line);
+    border-radius: 28px; padding: 48px 40px;
+}
+.creator-icon img { border: 3px solid var(--fx-accent); }
+.member-role { color: var(--fx-accent); font-weight: 700; letter-spacing: 0.2em; }
+.member-skills span { border-radius: 999px; padding: 5px 14px; }
+.history-list dd { border-bottom-color: var(--fx-line); }
+
+/* REQUEST */
+.price-card {
+    background: var(--fx-surface); border: 1px solid var(--fx-line);
+    border-radius: var(--fx-radius); padding: 44px 24px;
+}
+.price-card.highlight { border-color: var(--fx-accent); background: rgba(255,0,76,0.07); }
+.price-card h3 { font-family: 'Montserrat', sans-serif; letter-spacing: 0.18em; }
+.options-block, .shorts-section, .notes-section {
+    border-radius: var(--fx-radius); background: var(--fx-surface);
+}
+.flow-item { background: var(--fx-surface); border-radius: 20px; padding: 30px 26px; }
+.prep-item { background: var(--fx-surface); border-left: none; border-radius: 20px; }
+.welcome-offer { border-radius: var(--fx-radius); border-color: var(--fx-line); background: var(--fx-surface); }
+.offer-en { background: var(--fx-bg); }
+.contact-btn { border-radius: 999px; }
+.consult-template-text { border-radius: 16px; background: var(--fx-surface); border-color: var(--fx-line); }
+
+/* 記事ページ */
+.news-video-box { border-radius: var(--fx-radius); overflow: hidden; }
+.video-wrapper iframe { border-radius: 0; }
+.back-btn { border-radius: 999px; }
+.back-btn:hover { background: var(--fx-accent); border-color: var(--fx-accent); color: #fff; }
+
+/* フッター：ミニマル */
+.site-footer {
+    background-color: var(--fx-bg);
+    border-top: 1px solid var(--fx-line);
+    padding: 70px 0 36px; margin-top: 0;
+}
+.footer-message { font-style: italic; letter-spacing: 0.12em; }
+.copyright { letter-spacing: 0.2em; }
+
+/* スマホ */
+@media screen and (max-width: 768px) {
+    .home-page .hero { margin: 14px; border-radius: 24px; min-height: 82vh; }
+    .topics-list { padding: 4px 20px; }
+    .topics-item { flex-direction: column; gap: 4px; padding: 20px 2px; }
+    .work-overlay { padding: 16px 18px 20px; }
+    .creator-card { padding: 40px 26px; }
+    .concept-section { padding: 60px 0 10px; }
+}
