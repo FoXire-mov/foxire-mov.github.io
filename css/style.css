@@ -972,3 +972,31 @@ body { background-color: var(--fx-bg); color: var(--fx-text); }
     }
     .work-name { font-size: 0.95rem; }
 }
+
+/* CREATOR：依頼セクション（HISTORYの上） */
+.creator-request-section {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    background: var(--fx-surface);
+    border: 1px solid var(--fx-line);
+    border-radius: 28px;
+    padding: 56px 40px;
+}
+.creator-request-section .sub-title {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.28em;
+    margin-bottom: 24px;
+}
+.creator-request-section .sub-title::after {
+    content: ""; display: block; width: 56px; height: 5px;
+    background: var(--fx-accent); border-radius: 99px;
+    margin: 20px auto 0;
+}
+.creator-request-text {
+    color: #ccc; line-height: 1.9; margin: 0 auto 32px; max-width: 620px;
+}
+.creator-request-section .hero-btn { letter-spacing: 0.1em; }
+@media screen and (max-width: 768px) {
+    .creator-request-section { padding: 44px 26px; }
+}
