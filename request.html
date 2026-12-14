@@ -67,6 +67,7 @@
             新しい出会いと表現の場を広げるため<br class="pc-only">
             初めてご依頼いただく方に限り、基本制作費より<span class="highlight-text">10% OFF</span>にて承っております
         </p>
+        <p class="offer-sub">※初回10%OFF特典はShorts編集には適用されません。</p>
         <p class="offer-sub">※予告なく終了する場合がございます。まずはお気軽にご相談ください</p>
     </div>
 </div>
@@ -95,6 +96,16 @@
                     <p class="price">¥3,000〜</p>
                     <p class="price-detail">テロップorリリック入れ＋モーション<br>納期：約3日</p>
                 </div>
+            </div>
+
+
+            <div class="shorts-section">
+                <h3 class="shorts-title">配信切り抜き・Shorts編集</h3>
+                <p class="shorts-text">配信アーカイブから、Shorts／切り抜き動画を制作します。<br>
+                「面白かった場面はあるけど、編集する時間がない」「どこを切り抜けばいいか分からない」そんな新人VTuberさん向けです。<br>
+                場面の候補出しからお手伝いできます。</p>
+                <p class="shorts-price">料金: ¥3,000〜／本　納期目安: 約3日</p>
+                <p class="shorts-note">※初回10%OFF特典はShorts編集には適用されません。</p>
             </div>
 
              <div class="options-block">
@@ -130,6 +141,25 @@
                     <div class="prep-icon">04</div>
                     <h4>イメージ・要望</h4>
                     <p>参考動画URLやテーマカラーなど。具体的であるほど理想に近づけます。</p>
+                </div>
+            </div>
+
+            <h3 class="prep-sub-title">切り抜き・Shorts編集の場合</h3>
+            <div class="prep-grid">
+                <div class="prep-item">
+                    <div class="prep-icon">01</div>
+                    <h4>配信アーカイブのURL</h4>
+                    <p>切り抜きたい場面の時刻が分かれば一緒にお知らせください</p>
+                </div>
+                <div class="prep-item">
+                    <div class="prep-icon">02</div>
+                    <h4>テロップの雰囲気・参考動画</h4>
+                    <p>入れたいテロップの雰囲気や参考動画があればお知らせください</p>
+                </div>
+                <div class="prep-item">
+                    <div class="prep-icon">03</div>
+                    <h4>立ち絵やロゴ素材</h4>
+                    <p>動画内で使う場合のみご用意ください</p>
                 </div>
             </div>
         </div>
@@ -181,13 +211,34 @@
             <h2 class="sub-title">CONTACT
                 <span class="sub-title-jp">-お問合せ-</span></h2>
             <p>ご依頼・ご相談は以下よりお願いいたします。相談・見積だけでも無料です（メール気が付きにくいのでXまたはBlueskyへDMお願いします）</p>
-<div class="contact-buttons">
-    <a href="https://x.com/NiRo_Cam" class="contact-btn x-btn" target="_blank" rel="noopener noreferrer">X (Twitter) DM</a>
-    <a href="https://bsky.app/profile/foxire.bsky.social" class="contact-btn x-btn" target="_blank" rel="noopener noreferrer">Bluesky DM</a>
-    <a href="#" class="contact-btn mail-btn" onclick="copyEmail(); return false;">
-        Email <span id="copy-status" style="font-size: 0.7rem; margin-left: 5px; display: none;">Copied!</span>
-    </a>
-    <a href="https://coconala.com/users/4886080" class="contact-btn coconala-btn" target="_blank" rel="noopener noreferrer">coconala</a>
+<div class="consult-template">
+    <p class="consult-template-label">相談テンプレート（コピーしてお使いください）</p>
+    <textarea id="consult-template-text" class="consult-template-text" rows="6" readonly>・チャンネル名／URL：
+・配信アーカイブURL：
+・切り抜きたい場面（時刻 or おまかせ）：
+・希望本数：
+・希望納期：
+・その他要望：</textarea>
+    <button type="button" class="contact-btn consult-copy-btn" onclick="copyConsultTemplate(); return false;">テンプレートをコピー</button>
+    <span id="consult-copy-status" class="consult-copy-status" style="display: none;">Copied!</span>
+</div>
+<div class="contact-groups">
+    <div class="contact-group">
+        <p class="contact-group-label">直接DMで相談</p>
+        <div class="contact-buttons">
+            <a href="https://x.com/NiRo_Cam" class="contact-btn x-btn" target="_blank" rel="noopener noreferrer">X (Twitter) DM</a>
+            <a href="https://bsky.app/profile/foxire.bsky.social" class="contact-btn x-btn" target="_blank" rel="noopener noreferrer">Bluesky DM</a>
+            <a href="#" class="contact-btn mail-btn" onclick="copyEmail(); return false;">
+                Email <span id="copy-status" style="font-size: 0.7rem; margin-left: 5px; display: none;">Copied!</span>
+            </a>
+        </div>
+    </div>
+    <div class="contact-group">
+        <p class="contact-group-label">ココナラで依頼</p>
+        <div class="contact-buttons">
+            <a href="https://coconala.com/users/4886080" class="contact-btn coconala-btn" target="_blank" rel="noopener noreferrer">coconala</a>
+        </div>
+    </div>
 </div>
         </div>
     </section>
@@ -208,6 +259,27 @@
     </div>
 </footer>
 
+<script>
+function copyConsultTemplate() {
+    var text = document.getElementById('consult-template-text');
+    var status = document.getElementById('consult-copy-status');
+    function showCopied() {
+        status.style.display = 'inline';
+        setTimeout(function () { status.style.display = 'none'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text.value).then(showCopied, function () {
+            text.select();
+            document.execCommand('copy');
+            showCopied();
+        });
+    } else {
+        text.select();
+        document.execCommand('copy');
+        showCopied();
+    }
+}
+</script>
 <script src="js/main.js"></script>
 </body>
 </html>

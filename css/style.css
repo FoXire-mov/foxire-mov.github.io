@@ -686,3 +686,68 @@ a:focus-visible, button:focus-visible { outline: 2px solid #ff004c; outline-offs
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ============================================================
+   依頼導線（狐伽火和カード／配信切り抜き・Shorts編集）
+   ============================================================ */
+.member-request { margin-top: 25px; }
+.member-request .hero-btn { letter-spacing: 0.1em; }
+
+.shorts-section {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 0, 76, 0.05);
+    border: 1px solid #ff004c;
+    border-radius: 10px;
+    padding: 40px 30px;
+}
+.shorts-title { font-size: 1.2rem; margin-bottom: 20px; letter-spacing: 0.1em; }
+.shorts-text { font-size: 0.95rem; color: #ccc; line-height: 1.9; margin-bottom: 20px; }
+.shorts-price { font-size: 1.1rem; font-weight: 900; color: #fff; margin-bottom: 10px; }
+.shorts-note { font-size: 0.75rem; color: #888; }
+
+.prep-sub-title {
+    font-size: 1.1rem;
+    text-align: center;
+    margin: 60px 0 30px;
+    letter-spacing: 0.15em;
+}
+
+.consult-template { max-width: 600px; margin: 40px auto 0; }
+.consult-template-label { font-size: 0.85rem; color: #888; margin-bottom: 15px; }
+.consult-template-text {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #ccc;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    padding: 20px;
+    resize: vertical;
+}
+.consult-copy-btn {
+    background: transparent;
+    cursor: pointer;
+    margin: 15px auto 0;
+    font-family: 'Noto Sans JP', sans-serif;
+}
+.consult-copy-status { color: #ff004c; font-size: 0.8rem; margin-left: 10px; }
+
+.contact-groups {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+.contact-group-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #888;
+    letter-spacing: 0.15em;
+    margin-bottom: 5px;
+}
+.contact-group .contact-buttons { margin-top: 15px; }
