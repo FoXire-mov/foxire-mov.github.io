@@ -929,3 +929,46 @@ body { background-color: var(--fx-bg); color: var(--fx-text); }
     .creator-card { padding: 40px 26px; }
     .concept-section { padding: 60px 0 10px; }
 }
+
+/* ============================================================
+   16. WORKSサムネイル調整
+   - サムネイルは16:9枠でトリミングせず全体表示（縦動画も切らない）
+   - タイトル／カテゴリはサムネイル上に薄く重ねて表示（スマホでも）
+   ============================================================ */
+.work-thumbnail {
+    padding-top: 56.25%;
+    background: #111;
+    border-radius: var(--fx-radius);
+}
+.work-thumbnail img {
+    object-fit: contain;
+    background: #111;
+}
+.work-item { position: relative; }
+.work-overlay {
+    position: absolute;
+    left: 0; right: 0; bottom: 0; top: auto;
+    height: auto;
+    opacity: 1;
+    background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 100%);
+    padding: 42px 20px 18px;
+    border-radius: 0 0 var(--fx-radius) var(--fx-radius);
+    pointer-events: none;
+}
+.work-overlay .work-category {
+    color: #ff5c8a !important;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+}
+.work-overlay .work-name {
+    text-shadow: 0 1px 8px rgba(0,0,0,0.95);
+}
+@media screen and (max-width: 768px) {
+    .work-overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 100%);
+        justify-content: flex-end;
+        align-items: flex-start;
+        padding: 42px 18px 16px;
+    }
+    .work-name { font-size: 0.95rem; }
+}
