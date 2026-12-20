@@ -1000,3 +1000,7 @@ body { background-color: var(--fx-bg); color: var(--fx-text); }
 @media screen and (max-width: 768px) {
     .creator-request-section { padding: 44px 26px; }
 }
+
+/* SKIMA・つなぐ依頼ボタン */
+.skima-btn { border-color: #ff5a8a; color: #ff5a8a; }
+.tsunagu-btn { border-color: #2bb3a3; color: #2bb3a3; }
