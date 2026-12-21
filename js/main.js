@@ -29,13 +29,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const LOAD_COUNT = 6;
         let currentFilter = 'all';
         let currentArtist = 'all';
+        let currentPlan = 'all';
 
         function updateWorksDisplay() {
             const allItems = Array.from(worksGrid.querySelectorAll('.work-item'));
             const filteredItems = allItems.filter(item => {
                 const matchType = currentFilter === 'all' || item.classList.contains(currentFilter);
                 const matchArtist = currentArtist === 'all' || item.classList.contains(currentArtist);
-                return matchType && matchArtist;
+                const matchPlan = currentPlan === 'all' || item.classList.contains(currentPlan);
+                return matchType && matchArtist && matchPlan;
             });
 
             allItems.forEach(item => {
@@ -66,6 +68,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     currentFilter = btn.getAttribute('data-filter');
                 } else if (btn.parentElement.classList.contains('artist-filters')) {
                     currentArtist = btn.getAttribute('data-artist');
+                } else if (btn.parentElement.classList.contains('plan-filters')) {
+                    currentPlan = btn.getAttribute('data-plan');
                 }
                 updateWorksDisplay();
             });
@@ -76,7 +80,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const hiddenFilteredItems = allItems.filter(item => {
                 const matchType = currentFilter === 'all' || item.classList.contains(currentFilter);
                 const matchArtist = currentArtist === 'all' || item.classList.contains(currentArtist);
-                return matchType && matchArtist && item.classList.contains('is-hidden');
+                const matchPlan = currentPlan === 'all' || item.classList.contains(currentPlan);
+                return matchType && matchArtist && matchPlan && item.classList.contains('is-hidden');
             });
 
             for (let i = 0; i < LOAD_COUNT; i++) {
@@ -89,7 +94,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const remainingHidden = allItems.filter(item => {
                 const matchType = currentFilter === 'all' || item.classList.contains(currentFilter);
                 const matchArtist = currentArtist === 'all' || item.classList.contains(currentArtist);
-                return matchType && matchArtist && item.classList.contains('is-hidden');
+                const matchPlan = currentPlan === 'all' || item.classList.contains(currentPlan);
+                return matchType && matchArtist && matchPlan && item.classList.contains('is-hidden');
             });
 
             if (remainingHidden.length === 0) {
