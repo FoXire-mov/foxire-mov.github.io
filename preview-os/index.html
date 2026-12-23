@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="映像制作 FoXireの公式ホームページ。VTuber・歌ってみたMVなどの映像制作実績とご依頼案内。">
+<link rel="icon" href="../images/HPlogo.png">
+
+<title>FoXire OS | Creative Video Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#6b5b7a;--lav:#d9c8ff;--lav2:#e7dcff;--pink:#ffd3e6;--pink2:#ffb3d1;--accent:#e56aa0;--purple:#8a6bb8}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Hiragino Maru Gothic ProN","Noto Sans JP",system-ui,sans-serif;color:var(--ink)}
+body{cursor:url("assets/cursor-hiyori.svg") 6 4,auto}
+a,button{cursor:url("assets/cursor-hiyori.svg") 6 4,pointer}
+input,textarea,select{cursor:auto}
+/* wallpaper */
+#wallpaper{position:fixed;inset:0;background:repeating-linear-gradient(45deg,#ffeef7 0 30px,#e8f6ff 30px 60px);transition:filter .6s}
+#wallpaper video{width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.7) brightness(1.25) hue-rotate(-12deg)}
+#wallpaper .veil{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,238,247,.72),rgba(232,246,255,.62));transition:background .6s}
+body.window-open #wallpaper{filter:blur(7px) saturate(.75)}
+body.window-open #wallpaper .veil{background:linear-gradient(160deg,rgba(255,244,250,.9),rgba(238,248,255,.88))}
+body.window-open .floaty{opacity:.35}
+.lightbar{position:fixed;top:-20%;height:140%;width:130px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(24deg);animation:bar 11s linear infinite;pointer-events:none;z-index:1}
+.lightbar.b2{animation-delay:-5.5s;width:70px}
+@keyframes bar{from{left:-25%}to{left:120%}}
+.floaty{position:fixed;z-index:1;pointer-events:none;color:#ff8fb8;text-shadow:0 2px 8px #fff;animation:drift 7s ease-in-out infinite alternate;transition:opacity .6s}
+@keyframes drift{from{transform:translateY(-12px) rotate(-8deg)}to{transform:translateY(16px) rotate(10deg)}}
+/* icons */
+#icons{position:fixed;left:14px;top:14px;display:grid;gap:10px;z-index:5}
+.icon{width:84px;text-align:center;background:rgba(255,255,255,.55);border:2px solid transparent;border-radius:12px;padding:7px 2px;color:var(--ink);font:inherit}
+.icon:hover,.icon:focus{background:rgba(255,255,255,.95);border-color:var(--lav);outline:none}
+.icon .app{width:46px;height:46px;margin:0 auto 4px;border:2px solid var(--lav);border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px;background:#fff;box-shadow:3px 3px 0 #f3d9ff;color:#b388d9}
+.icon.req .app{background:var(--pink);color:var(--accent);border-color:var(--pink2);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.icon span{font-size:10px;font-weight:900;background:rgba(255,255,255,.9);padding:1px 6px;border-radius:5px;letter-spacing:.05em}
+/* windows */
+.win{position:fixed;background:rgba(255,255,255,.97);border:2px solid var(--lav);border-radius:14px;box-shadow:10px 10px 0 rgba(217,200,255,.55);display:none;flex-direction:column;overflow:hidden;max-height:calc(100dvh - 70px)}
+.win.open{display:flex;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.bar{background:linear-gradient(90deg,var(--lav2),var(--pink));padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900;letter-spacing:.04em;flex:none;touch-action:none;user-select:none}
+.bar .btns{display:flex;gap:6px}
+.bar button{border:2px solid var(--lav);background:#fff;color:var(--ink);width:26px;height:26px;border-radius:7px;font-weight:900;line-height:1}
+.bar button:hover{background:var(--pink)}
+.body{padding:18px;overflow:auto;font-size:14px;line-height:1.75}
+.body h2{margin:0 0 8px;font-size:26px;color:var(--purple);letter-spacing:.03em}
+.body h3{color:var(--purple)}
+.main-win{width:min(860px,calc(100vw - 300px));left:130px;top:44px}
+.mini{width:230px}
+#win-taskmanager{right:16px;top:16px}
+#win-internet{right:44px;top:252px;transform:rotate(1.2deg)}
+#win-calendar{left:47%;top:16px;width:170px;transform:rotate(-2deg)}
+#win-chat{left:150px;bottom:64px;width:300px;transform:rotate(-1deg)}
+.meter{height:11px;background:#f1eaff;border:2px solid var(--lav2);border-radius:999px;margin:3px 0 9px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pink2),#c9a7ff)}
+.msg{background:#ffeef7;border:2px solid var(--pink);border-radius:12px;padding:6px 9px;margin:7px 0;font-size:13px}
+.msg.me{background:#e8f6ff;border-color:#cdeaff;margin-left:38px}
+.cal{text-align:center;font-weight:900}.cal b{font-size:34px;display:block;color:var(--accent)}
+/* sticky note */
+#note{position:fixed;right:16px;top:430px;width:210px;background:#fff8c9;color:#8a6d1f;padding:13px 15px;border:2px solid #ffe59a;border-radius:10px;box-shadow:7px 7px 0 rgba(255,229,154,.7);transform:rotate(2deg);z-index:6;font-size:12.5px;line-height:1.6;text-align:left;font:inherit}
+#note b{font-size:13.5px}
+/* hiyori */
+#hiyori{position:fixed;right:18px;bottom:100px;z-index:40;text-align:center;background:none;border:0;font:inherit;color:var(--ink)}
+#bubble{background:#fff;border:2px solid var(--pink);border-radius:16px;padding:8px 12px;font-size:13px;font-weight:900;max-width:230px;box-shadow:5px 5px 0 rgba(255,211,230,.85);margin-bottom:8px}
+#hiyori img{width:150px;height:150px;object-fit:contain;background:transparent;filter:drop-shadow(5px 5px 0 rgba(255,211,230,.85));animation:pixelbob 1.1s steps(2,jump-none) infinite}
+@keyframes pixelbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* taskbar */
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:50px;background:rgba(255,255,255,.93);border-top:2px solid var(--lav2);display:flex;align-items:center;gap:8px;padding:0 12px;z-index:50;font-size:12px;font-weight:900;overflow-x:auto;white-space:nowrap}
+#start{background:var(--pink);color:#a84d7d;border:2px solid var(--pink2);border-radius:9px;padding:6px 12px;font:inherit;font-weight:900;flex:none}
+.tab{background:#fff;border:2px solid var(--lav2);border-radius:9px;padding:5px 11px;font:inherit;font-weight:900;color:var(--ink);flex:none}
+.tab.active{background:var(--lav2)}
+#clock{margin-left:auto;flex:none}
+/* works */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+.filters .lbl{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--purple);width:44px}
+.fbtn{background:#fff;border:2px solid var(--lav2);border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;font-weight:900;color:var(--ink)}
+.fbtn.active{background:var(--pink);border-color:var(--pink2);color:#a84d7d}
+.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:12px}
+.work-item a{text-decoration:none;color:inherit}
+.thumb{position:relative;aspect-ratio:16/9;background:#f6efff;border:2px solid var(--lav2);border-radius:12px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.overlay{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(transparent,rgba(75,42,90,.72));color:#fff}
+.overlay p{margin:0;font-size:10px;font-weight:900;color:var(--pink)}
+.overlay h3{margin:2px 0 0;font-size:12.5px;color:#fff;line-height:1.4}
+.work-item.hidden{display:none}
+/* request */
+.offer{background:#fff5fa;border:2px solid var(--pink);border-radius:14px;padding:16px;margin:14px 0}
+.offer .en{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--accent)}
+.offer h3{margin:4px 0;font-size:21px}
+.hl{color:var(--accent);font-weight:900}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.price-card{background:#fff;border:2px solid var(--lav2);border-radius:14px;padding:16px;text-align:center}
+.price-card.highlight{border-color:var(--pink2);background:#fff5fa;box-shadow:6px 6px 0 rgba(255,211,230,.8)}
+.price-card h3{margin:0;letter-spacing:.08em}
+.price{font-size:24px;font-weight:900;color:var(--accent);margin:8px 0}
+.btn{display:inline-block;background:var(--pink);border:2px solid var(--pink2);color:#a84d7d;border-radius:999px;padding:9px 20px;font-weight:900;text-decoration:none;margin:4px;font:inherit}
+.btn:hover{background:var(--pink2);color:#fff}
+.btn.sub{background:#fff;border-color:var(--lav);color:var(--purple)}
+textarea{width:100%;border:2px solid var(--lav2);border-radius:10px;padding:10px;font:inherit;font-size:13px;background:#fffdf7}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+dt{font-weight:900;color:var(--purple)}
+/* creator */
+.creator-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.creator-card{border:2px solid var(--lav2);border-radius:14px;padding:18px;text-align:center;background:#fff}
+.creator-card img{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid var(--pink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.chip{background:#f1eaff;border:2px solid var(--lav2);border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900}
+.topics-list{list-style:none;padding:0}
+.topics-list li{display:flex;gap:16px;padding:10px 4px;border-bottom:2px dotted var(--lav2)}
+.topics-list time{font-weight:900;color:var(--accent);flex:none}
+@media (max-width:760px){
+  .mini,#note{display:none!important}
+  #icons{grid-template-columns:repeat(5,1fr);left:8px;right:8px;top:10px}
+  .icon{width:auto}
+  .main-win{left:8px!important;right:8px;top:104px;width:auto;max-height:calc(100dvh - 170px)}
+  #hiyori{right:10px;bottom:56px}
+  #hiyori img{width:104px;height:104px}
+  #bubble{max-width:170px;font-size:12px}
+  #wallpaper video{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .floaty,.lightbar,#hiyori img,.icon.req .app{animation:none}
+}
+/* boot screen */
+#boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:repeating-linear-gradient(45deg,#ffeef7 0 30px,#e8f6ff 30px 60px);transition:opacity .35s ease;cursor:pointer}
+#boot.done{opacity:0;pointer-events:none}
+#boot .logo{font-size:clamp(34px,7vw,58px);font-weight:900;letter-spacing:.06em;color:#8a6bb8;text-shadow:3px 3px 0 #ffd3e6}
+#boot .sub{font-size:13px;font-weight:700;color:#a58bb8;letter-spacing:.28em}
+#boot .barwrap{width:min(420px,78vw);height:22px;background:#fff;border:3px solid #d9c8ff;border-radius:999px;overflow:hidden;box-shadow:5px 5px 0 rgba(217,200,255,.65)}
+#boot .barfill{height:100%;width:0;background:repeating-linear-gradient(45deg,#ffb3d1 0 16px,#c9a7ff 16px 32px);border-radius:999px}
+#boot .pct{font-size:14px;font-weight:900;color:#e56aa0;letter-spacing:.18em}
+#boot .skip{font-size:11px;color:#b7a3cc}
+#boot .concept{font-family:"DotGothic16",sans-serif;font-size:clamp(17px,3.6vw,30px);line-height:1.9;color:#6b5b7a;text-align:center;text-shadow:2px 2px 0 #ffd3e6}
+#boot .logo,#boot .tagline,#boot .role,#boot .sub,#boot .pct{font-family:"DotGothic16",sans-serif}
+#hiyori img{image-rendering:pixelated}
+#boot .tagline{font-size:15px;font-weight:900;color:#e56aa0;letter-spacing:.14em}
+#boot .role{font-size:12px;font-weight:700;color:#a58bb8;letter-spacing:.3em}
+/* editor timeline strip */
+#timeline{position:fixed;left:0;right:0;bottom:50px;height:44px;z-index:49;background:rgba(255,255,255,.78);border-top:2px solid var(--lav2);backdrop-filter:blur(6px);overflow:hidden}
+#timeline .track{position:absolute;left:64px;right:12px;height:14px;border-radius:4px;display:flex;gap:3px}
+#timeline .track.v{top:5px}#timeline .track.a{top:23px}
+#timeline .clip{border-radius:4px;font-size:9px;font-weight:900;color:#fff;display:flex;align-items:center;padding:0 7px;text-shadow:0 1px 2px rgba(107,91,122,.5);white-space:nowrap;overflow:hidden}
+#timeline .thead{position:absolute;left:0;top:0;bottom:0;width:56px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding-left:10px;font-size:9px;font-weight:900;color:#a58bb8}
+#playhead{position:absolute;top:0;bottom:0;width:3px;background:#ff5c9e;box-shadow:0 0 8px #ffb3d1;animation:play 14s linear infinite}
+#playhead:before{content:"▼";position:absolute;top:-2px;left:-6px;font-size:11px;color:#ff5c9e}
+@keyframes play{from{left:64px}to{left:calc(100% - 14px)}}
+#desklogo{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:0;text-align:center;pointer-events:none;opacity:.55}
+#desklogo .t{font-size:clamp(20px,3.4vw,34px);font-weight:900;letter-spacing:.08em;color:rgba(138,107,184,.85);text-shadow:2px 2px 0 rgba(255,211,230,.9)}
+#desklogo .s{font-size:11px;font-weight:900;letter-spacing:.34em;color:rgba(229,106,160,.9)}
+@media (max-width:760px){#timeline{display:none}#desklogo{top:46%}}
+</style>
+</head>
+<body>
+<div id="boot" role="status" aria-label="起動中">
+  <div class="logo">♡ FoXire OS</div>
+  <div class="concept">手探りの暗闇に、ひとすじの光を。<br>あなたの「はじめて」を、迷わせない。</div>
+  <div class="tagline">Visualizing Your Sound.</div>
+  <div class="role">MOVIE EDITOR / DIRECTOR</div>
+  <div class="sub">NOW LOADING...</div>
+  <div class="barwrap"><div class="barfill" id="bootfill"></div></div>
+  <div class="pct" id="bootpct">0%</div>
+  <div class="skip">クリックでスキップ</div>
+</div>
+<div id="wallpaper" aria-hidden="true">
+  <video src="../mov/top-bg.mp4" poster="../images/top-bg-poster.jpg" autoplay loop muted playsinline></video>
+  <div class="veil"></div>
+</div>
+<div class="lightbar" aria-hidden="true"></div>
+<div class="lightbar b2" aria-hidden="true"></div>
+
+<nav id="icons" aria-label="デスクトップアイコン">
+  <button class="icon" data-open="works" data-say="今までの実績じゃ！ プラン別にも見られるのじゃ。"><span class="app">▶</span><span>WORKS</span></button>
+  <button class="icon req" data-open="request" data-say="依頼はこちらじゃ！ 料金と相談方法をまとめたのじゃ。"><span class="app">♡</span><span>REQUEST</span></button>
+  <button class="icon" data-open="creator" data-say="FoXireと火和の紹介じゃ。"><span class="app">狐</span><span>CREATOR</span></button>
+  <button class="icon" data-open="topics" data-say="お知らせ一覧じゃ。企画もここじゃ。"><span class="app">★</span><span>TOPICS</span></button>
+  <button class="icon" data-open="contact" data-say="相談はここからじゃ。気軽にどうぞなのじゃ。"><span class="app">✉</span><span>CONTACT</span></button>
+</nav>
+
+<button id="note" data-open="request" data-say="新春お年玉企画じゃ！ 1月いっぱい受付なのじゃ。">
+  <b>★ TOPICS付箋</b><br>新春お年玉企画<br>2027.01.01–01.31<br>MV制作 無料…先着2名<br>Shorts編集 ¥1,000…先着10名
+</button>
+
+<!-- mini windows -->
+<section class="win mini" id="win-taskmanager" data-title="Task Manager">
+  <div class="bar"><span>Task Manager</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+  <div class="body">依頼受付中<div class="meter"><i style="width:82%"></i></div>
+  MV無料 残り2枠<div class="meter"><i style="width:100%"></i></div>
+  Shorts ¥1,000 残り10枠<div class="meter"><i style="width:100%"></i></div></div>
+</section>
+<section class="win mini" id="win-internet" data-title="Internet!">
+  <div class="bar"><span>Internet!</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+  <div class="body"><b>FoXire</b> @NiRo_Cam<br>動画編集の依頼受付中♡<br>実績はWORKSフォルダへ▶<br>
+  <a class="btn sub" href="https://x.com/NiRo_Cam" target="_blank" rel="noopener noreferrer">Xを見る</a></div>
+</section>
+<section class="win mini" id="win-calendar" data-title="Calendar">
+  <div class="bar"><span>Calendar</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+  <div class="body cal"><span id="cal-ym">2026.12</span><b id="cal-d">23</b>DAY 1</div>
+</section>
+<section class="win mini" id="win-chat" data-title="Chat - 火和">
+  <div class="bar"><span>Chat - 火和</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+  <div class="body">
+    <div class="msg">依頼したいんだけど…</div>
+    <div class="msg me">REQUESTを開くのじゃ！</div>
+    <div class="msg">料金も見られる？</div>
+    <div class="msg me">プランごとに書いてあるのじゃ♡</div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="win main-win" id="win-works" data-title="WORKS">
+  <div class="bar"><span>WORKS - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+  <div class="body">
+    <h2>WORKS</h2>
+    <div class="filters" data-group="type"><span class="lbl">TYPE</span>
+      <button class="fbtn active" data-val="all">ALL</button>
+      <button class="fbtn" data-val="category-movie">MOVIE</button>
+      <button class="fbtn" data-val="category-smovie">SHORTS MOVIE</button>
+      <button class="fbtn" data-val="category-thumb">THUMBNAIL</button>
+      <button class="fbtn" data-val="category-live">LIVE OBS OPERATION</button>
+      <button class="fbtn" data-val="category-dic">DIRECTION</button>
+    </div>
+    <div class="filters" data-group="plan"><span class="lbl">PLAN</span>
+      <button class="fbtn active" data-val="all">ALL</button>
+      <button class="fbtn" data-val="plan-light">LIGHT</button>
+      <button class="fbtn" data-val="plan-standard">STANDARD</button>
+      <button class="fbtn" data-val="plan-premium">PREMIUM</button>
+      <button class="fbtn" data-val="plan-shorts">SHORTS</button>
+      <button class="fbtn" data-val="plan-other">その他</button>
+    </div>
+    <div class="works-grid" id="works-grid">
+<article class="work-item category-movie art-hatsuse_momo art-shikishima_mio plan-light" data-type="category-movie" data-plan="plan-light">
+<a href="https://www.youtube.com/watch?v=zmNidzgIHwM" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/zmNidzgIHwM/maxresdefault.jpg" alt="「ラブパラ」歌ってみた 敷島澪＆初瀬桃" loading="lazy"><div class="overlay"><p>Music Video</p><h3>ラブパラ / 敷島澪＆初瀬桃</h3></div></div></a></article>
+<article class="work-item category-movie art-hatsuse_momo plan-light" data-type="category-movie" data-plan="plan-light">
+<a href="https://www.youtube.com/watch?v=nnU08d4FD2g" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/nnU08d4FD2g/maxresdefault.jpg" alt="拍手喝采歌合/初瀬桃/cover- supercell/TVアニメ「刀語」OP主題歌" loading="lazy"><div class="overlay"><p>Music Video</p><h3>拍手喝采歌合 / 初瀬桃</h3></div></div></a></article>
+<article class="work-item category-smovie art-others plan-shorts" data-type="category-smovie" data-plan="plan-shorts">
+<a href="https://youtube.com/shorts/7XlU5qVcNr0" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/7XlU5qVcNr0/maxresdefault.jpg" alt="【切り抜き】頸部が体のどの部分かわからないましゅが知識を振り絞った結果の回答に大爆笑の瀬島" loading="lazy"><div class="overlay"><p>Shorts</p><h3>【切り抜き】頸部が体のどの部分かわからないましゅが知識を振り絞った結果の回答に大爆笑の瀬島#きりとるい /#切り抜きましゅ</h3></div></div></a></article>
+<article class="work-item category-live category-thumb art-shikishima_mio plan-other" data-type="category-live category-thumb" data-plan="plan-other">
+<a href="https://www.youtube.com/watch?v=8kJBYav_ki0" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/8kJBYav_ki0/maxresdefault.jpg" alt="【キミに決めた！】初代ポケモン縛りでお互いに手持ち予想！？" loading="lazy"><div class="overlay"><p>Live OBS Operation &amp; Thumbnail Design</p><h3>【キミに決めた！】初代ポケモン縛りでお互いに手持ち予想！？</h3></div></div></a></article>
+<article class="work-item category-live category-thumb art-hatsuse_momo plan-other" data-type="category-live category-thumb" data-plan="plan-other">
+<a href="https://www.youtube.com/watch?v=1rjD5Ct7dXk" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/1rjD5Ct7dXk/maxresdefault.jpg" alt="ミリしらお絵描き！？澪ちゃんの手持ちポケモンを名前と説明だけで描きます！" loading="lazy"><div class="overlay"><p>Live OBS Operation &amp; Thumbnail Design</p><h3>ミリしらお絵描き！？澪ちゃんの手持ちポケモンを名前と説明だけで描きます！</h3></div></div></a></article>
+<article class="work-item category-smovie art-others plan-shorts" data-type="category-smovie" data-plan="plan-shorts">
+<a href="https://www.youtube.com/shorts/1bip409xGTU" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/1bip409xGTU/maxresdefault.jpg" alt="【切り抜き】なないしんくメンバーに会えば抱けることを知った羽流鷲りりり【一致するまで終われまテン】" loading="lazy"><div class="overlay"><p>Shorts</p><h3>【切り抜き】なないしんくメンバーに会えば抱けることを知った羽流鷲りりり【一致するまで終われまテン】</h3></div></div></a></article>
+<article class="work-item category-smovie art-others plan-shorts" data-type="category-smovie" data-plan="plan-shorts">
+<a href="https://www.youtube.com/shorts/howkwXSDtUo" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/howkwXSDtUo/maxresdefault.jpg" alt="【切り抜き】奇跡の瞬間！ミニリュウ、どうしてこうなったｗ【ポケモンスナップ64】" loading="lazy"><div class="overlay"><p>Shorts</p><h3>【切り抜き】奇跡の瞬間！ミニリュウ、どうしてこうなったｗ【ポケモンスナップ64】</h3></div></div></a></article>
+<article class="work-item category-smovie art-others plan-shorts" data-type="category-smovie" data-plan="plan-shorts">
+<a href="https://www.youtube.com/shorts/Nr51EJFYVtU" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/Nr51EJFYVtU/maxresdefault.jpg" alt="【切り抜き】愛してるゲームをどうしてもあんこちゃんとしたいましゅがリスナーへ訴えるも事務所NGが出される" loading="lazy"><div class="overlay"><p>Shorts</p><h3>【切り抜き】愛してるゲームをどうしてもあんこちゃんとしたいましゅがリスナーへ訴えるも事務所NGが出される</h3></div></div></a></article>
+<article class="work-item category-movie category-thumb art-ibaraki_kaiki art-hatsuse_momo plan-light" data-type="category-movie category-thumb" data-plan="plan-light">
+<a href="https://www.youtube.com/watch?v=nZQYJGvTCLQ" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/nZQYJGvTCLQ/maxresdefault.jpg" alt="点描の唄" loading="lazy"><div class="overlay"><p>Music Video &amp; Thumbnail Design</p><h3>点描の唄 / 茨機カイキ w/初瀬桃</h3></div></div></a></article>
+<article class="work-item category-movie art-shikishima_mio plan-standard" data-type="category-movie" data-plan="plan-standard">
+<a href="https://www.youtube.com/watch?v=jdNoXdNXiPU" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/jdNoXdNXiPU/maxresdefault.jpg" alt="Happy Halloween" loading="lazy"><div class="overlay"><p>Music Video</p><h3>Happy Halloween / 敷島澪</h3></div></div></a></article>
+<article class="work-item category-movie category-thumb art-shikishima_mio plan-premium" data-type="category-movie category-thumb" data-plan="plan-premium">
+<a href="https://www.youtube.com/watch?v=T1r2kWSC68g" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/T1r2kWSC68g/maxresdefault.jpg" alt="ただ君に晴れ" loading="lazy"><div class="overlay"><p>Music Video &amp; Thumbnail Design</p><h3>ただ君に晴れ / 敷島澪</h3></div></div></a></article>
+<article class="work-item category-movie category-thumb art-shikishima_mio plan-premium" data-type="category-movie category-thumb" data-plan="plan-premium">
+<a href="https://www.youtube.com/watch?v=Cbfaihxltn0" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/Cbfaihxltn0/maxresdefault.jpg" alt="そうだった！！" loading="lazy"><div class="overlay"><p>Music Video &amp; Thumbnail Design</p><h3>そうだった！！ / 敷島澪</h3></div></div></a></article>
+<article class="work-item category-movie art-hatsuse_momo plan-premium" data-type="category-movie" data-plan="plan-premium">
+<a href="https://www.youtube.com/watch?v=zuBOU2MnJ1k" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/zuBOU2MnJ1k/maxresdefault.jpg" alt="ビビデバ" loading="lazy"><div class="overlay"><p>Music Video</p><h3>ビビデバ / 初瀬桃</h3></div></div></a></article>
+<article class="work-item category-dic art-others plan-other" data-type="category-dic" data-plan="plan-other">
+<a href="https://www.youtube.com/@miyako_ryle" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="../images/channnel_rairu.jpg" alt="ライルとけだま" loading="lazy"><div class="overlay"><p>DIRECTION</p><h3>ライルとけだま</h3></div></div></a></article>
+<article class="work-item category-movie art-ibaraki_kaiki plan-light" data-type="category-movie" data-plan="plan-light">
+<a href="https://www.youtube.com/watch?v=A1KzX_WCYoc" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/A1KzX_WCYoc/maxresdefault.jpg" alt="劇場支配人のテーマ" loading="lazy"><div class="overlay"><p>Music Video</p><h3>劇場支配人のテーマ / 茨機カイキ</h3></div></div></a></article>
+<article class="work-item category-movie art-shikishima_mio plan-premium" data-type="category-movie" data-plan="plan-premium">
+<a href="https://www.youtube.com/watch?v=79gtTtWG66c" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/79gtTtWG66c/maxresdefault.jpg" alt="粛聖!! ロリ神レクイエム☆" loading="lazy"><div class="overlay"><p>Music Video</p><h3>粛聖!! ロリ神レクイエム☆ / 敷島澪</h3></div></div></a></article>
+<article class="work-item category-movie category-thumb art-others plan-premium" data-type="category-movie category-thumb" data-plan="plan-premium">
+<a href="https://www.youtube.com/watch?v=4ON7LAI2za0" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/4ON7LAI2za0/maxresdefault.jpg" alt="きまぐれ" loading="lazy"><div class="overlay"><p>Music Video &amp; Thumbnail Design</p><h3>きまぐれ / CAPRICE8</h3></div></div></a></article>
+<article class="work-item category-movie category-thumb art-hatsuse_momo plan-premium" data-type="category-movie category-thumb" data-plan="plan-premium">
+<a href="https://www.youtube.com/watch?v=cFG--aoc21k" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/cFG--aoc21k/maxresdefault.jpg" alt="ヒロイン" loading="lazy"><div class="overlay"><p>Music Video &amp; Thumbnail Design</p><h3>ヒロイン / 初瀬桃</h3></div></div></a></article>
+<article class="work-item category-movie category-thumb art-hatsuse_momo plan-premium" data-type="category-movie category-thumb" data-plan="plan-premium">
+<a href="https://www.youtube.com/watch?v=QNjCsnEQznw" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/QNjCsnEQznw/maxresdefault.jpg" alt="CH4NGE" loading="lazy"><div class="overlay"><p>Music Video &amp; Thumbnail Design</p><h3>CH4NGE / 初瀬桃</h3></div></div></a></article>
+<article class="work-item category-movie art-hatsuse_momo plan-light" data-type="category-movie" data-plan="plan-light">
+<a href="https://www.youtube.com/watch?v=vlkaIL38M6o" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/vlkaIL38M6o/maxresdefault.jpg" alt="slash" loading="lazy"><div class="overlay"><p>Music Video</p><h3>slash / 初瀬桃</h3></div></div></a></article>
+<article class="work-item category-movie category-thumb art-hatsuse_momo art-shikishima_mio plan-light" data-type="category-movie category-thumb" data-plan="plan-light">
+<a href="https://www.youtube.com/watch?v=hE7t-bmV3qo" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/hE7t-bmV3qo/maxresdefault.jpg" alt="アイデンティティ" loading="lazy"><div class="overlay"><p>Music Video &amp; Thumbnail Design</p><h3>アイデンティティ / 初瀬桃 w/敷島澪</h3></div></div></a></article>
+<article class="work-item category-movie category-thumb art-hatsuse_momo plan-standard" data-type="category-movie category-thumb" data-plan="plan-standard">
+<a href="https://www.youtube.com/watch?v=HQgjYH1dV9c" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://img.youtube.com/vi/HQgjYH1dV9c/maxresdefault.jpg" alt="乙女解剖" loading="lazy"><div class="overlay"><p>Music Video &amp; Thumbnail Design</p><h3>乙女解剖 / 初瀬桃</h3></div></div></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- REQUEST -->
+<section class="win main-win" id="win-request" data-title="REQUEST">
+  <div class="bar"><span>REQUEST - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+  <div class="body">
+    <h2>REQUEST</h2>
+    <p>楽曲の世界観を大切に映像を制作しています。個人様・法人様問わず、まずはお気軽にご相談ください。<br>イメージに近づけた映像を制作しますが内容によって難しい場合もございます。あらかじめご了承ください</p>
+
+    <div class="offer">
+      <span class="en">NEW YEAR CAMPAIGN</span>
+      <h3>新春お年玉企画</h3>
+      <p>2027年1月1日〜1月31日受付分限定<br>
+      MV制作（LIGHT相当）<span class="hl">無料</span>…先着2名様まで<br>
+      Shorts編集 <span class="hl">¥1,000</span>（通常¥3,000）…先着10名様まで</p>
+      <p>※いずれも修正2回まで。納品時期はご相談ください。<br>
+      ※応募はXのDMまたはCONTACTから。定員に達し次第終了します。<br>
+      ※応募条件：Xで <a href="https://x.com/FoXire_Editor" target="_blank" rel="noopener noreferrer">@FoXire_Editor</a> と <a href="https://x.com/NiRo_Cam" target="_blank" rel="noopener noreferrer">@NiRo_Cam</a> の両方をフォロー＋告知ポストをRP（リポスト）してください。<br>
+      ※完成動画を実績としてHP・Xで紹介させていただくことが条件です。<br>
+      ※初回10%OFF特典との併用はできません。</p>
+    </div>
+
+    <div class="offer">
+      <span class="en">WELCOME OFFER</span>
+      <h3>初回ご依頼特典</h3>
+      <p>新しい出会いと表現の場を広げるため、初めてご依頼いただく方に限り、基本制作費より<span class="hl">10% OFF</span>にて承っております</p>
+      <p>※初回10%OFF特典はShorts編集には適用されません。<br>※予告なく終了する場合がございます。まずはお気軽にご相談ください</p>
+    </div>
+
+    <h3>PRICE LIST -通常動画・MVプラン-</h3>
+    <div class="price-grid">
+      <div class="price-card"><h3>LIGHT</h3><p class="price">¥10,000〜</p><p>一枚絵モーション＋リリック<br>納期：約2週間</p></div>
+      <div class="price-card highlight"><h3>STANDARD</h3><p class="price">¥25,000〜</p><p>複数カット＋高度なエフェクト＋簡易リリックモーション<br>納期：約1ヶ月</p></div>
+      <div class="price-card"><h3>PREMIUM</h3><p class="price">¥50,000〜</p><p>フルオーダーMV / 2D演出等<br>納期：応相談</p></div>
+    </div>
+
+    <h3>SHORTS PLAN -ショート動画・切り抜きプラン-</h3>
+    <p><b>配信切り抜き・Shorts編集</b><br>
+    配信アーカイブから、Shorts／切り抜き動画を制作します。「面白かった場面はあるけど、編集する時間がない」「どこを切り抜けばいいか分からない」そんな新人VTuberさん向けです。場面の候補出しからお手伝いできます。</p>
+    <p class="price" style="font-size:19px">料金: ¥3,000〜／本　納期目安: 約3日</p>
+    <p>※初回10%OFF特典はShorts編集には適用されません。</p>
+
+    <h3>ADDITIONAL OPTIONS -追加オプション-</h3>
+    <dl><dt>特急制作 (3週間以内)</dt><dd>＋¥5,000</dd><dt>サムネイル制作</dt><dd>＋¥2,000</dd><dt>リテイク3回目以降</dt><dd>＋¥500/回</dd></dl>
+
+    <h3>WHAT TO PREPARE -ご用意頂くもの-</h3>
+    <dl>
+      <dt>01 音源データ</dt><dd>マスタリング済みのWAVデータ。仮音源でも作業は進められますのでお気軽にご相談ください</dd>
+      <dt>02 イラスト素材</dt><dd>背景透過済みのPNGまたはPSD形式（4K推奨）。また、背景塗りこみされているのが望ましいです</dd>
+      <dt>03 歌詞テキスト＆クレジット</dt><dd>コピー＆ペースト可能なテキスト形式でご準備ください。txtでもお問い合わせしたところへ貼り付けも可</dd>
+      <dt>04 イメージ・要望</dt><dd>参考動画URLやテーマカラーなど。具体的であるほど理想に近づけます。</dd>
+    </dl>
+    <p><b>切り抜き・Shorts編集の場合</b>：配信アーカイブのURL（切り抜きたい場面の時刻が分かれば一緒にお知らせください）／テロップの雰囲気・参考動画／立ち絵やロゴ素材（動画内で使う場合のみ）</p>
+
+    <h3>NOTES -確認事項-</h3>
+    <ul>
+      <li>無料リテイク（修正）は2回までとさせていただきます。それ以降は追加料金が発生します。</li>
+      <li>制作した映像は実績としてSNSやHPに公開させていただきます。</li>
+      <li>自作発言、二次配布は禁止しております。</li>
+      <li>公開時は必ずクレジット表記（Movie: FoXire(@NiRo_Cam)など）をお願いいたします。</li>
+    </ul>
+
+    <h3>ORDER FLOW -制作の流れ-</h3>
+    <dl>
+      <dt>01 ヒアリング</dt><dd>DMまたはメールにてご希望の内容をお気軽にお問合せください</dd>
+      <dt>02 お見積り</dt><dd>内容に基づき、金額と納期をご提示します。お支払いのタイミングは納品の項目をご確認ください</dd>
+      <dt>03 制作・確認</dt><dd>必要な物すべて揃い次第進めていきますので忘れずにお願いします（歌詞の共有忘れ、動画内のクレジット表記名について忘れる方多いです）</dd>
+      <dt>04 納品</dt><dd>完成したデータをギガファイル便でお送ります。双方問題なければお支払いにいたします（初回ご依頼のみ、ウォーターマーク入り動画をお渡ししてお支払い確認後に納品いたします）</dd>
+    </dl>
+    <p><button class="btn" data-open="contact">CONTACTを開く</button></p>
+  </div>
+</section>
+
+<!-- CREATOR -->
+<section class="win main-win" id="win-creator" data-title="CREATOR">
+  <div class="bar"><span>CREATOR - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+  <div class="body">
+    <h2>CREATOR</h2>
+    <div class="creator-grid">
+      <div class="creator-card">
+        <img src="../images/image1.png" alt="FoXire">
+        <h3>FoXire</h3><p>Movie Editor / Director</p>
+        <p>VTuberをこよなく愛する映像クリエイター。編集歴3年。 現在はさらなる表現の幅を広げるためLive2Dを研鑽中。趣味のカメラを活かした実写映像の取り込みをしたMVも制作。<br>あいうえ おと様立ち上げの「プリズムドール」への参画も決定しており幅広く活動展開予定。</p>
+        <div class="chips"><span class="chip">DaVinci Resolve</span><span class="chip">Premiere Pro</span><span class="chip">Live2D</span><span class="chip">CLIP STUDIO PAINT</span><span class="chip">OBS</span></div>
+        <a class="btn sub" href="https://x.com/NiRo_Cam" target="_blank" rel="noopener noreferrer">X</a>
+        <a class="btn sub" href="https://www.youtube.com/@FoXire." target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+      <div class="creator-card">
+        <img src="../images/image2.png" alt="狐伽火和">
+        <h3>狐伽火和</h3><p>navigator</p>
+        <p>新人VT情報局＆配信Tipsのナビゲーター。登録者1,000人以下の新人VTuberさんを、切り抜き・Shorts編集と配信Tipsで応援しています。編集のご依頼もこちらからどうぞ。</p>
+        <div class="chips"><span class="chip">切り抜き・Shorts編集</span><span class="chip">新人VTuber発掘</span><span class="chip">配信チェック</span><span class="chip">suno AI</span><span class="chip">Gemini</span></div>
+        <a class="btn sub" href="https://x.com/FoXire_Editor" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+    </div>
+    <h3>REQUEST</h3>
+    <p>新人VTuberさんの「見つけてもらうきっかけ」を作る、配信切り抜き・Shorts編集のご依頼を受け付けています。料金や制作の流れはREQUESTへどうぞ。</p>
+    <p><button class="btn" data-open="request">切り抜き・Shorts編集を依頼する</button></p>
+    <h3>HISTORY</h3>
+    <dl><dt>2026.01</dt><dd>公式HP 公開</dd><dt>2025.11</dt><dd>狐伽火和 下界降臨</dd><dt>2023.04</dt><dd>FoXire 活動開始</dd></dl>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="win main-win" id="win-topics" data-title="TOPICS">
+  <div class="bar"><span>TOPICS - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+  <div class="body">
+    <h2>TOPICS</h2>
+    <ul class="topics-list">
+      <li><time>2026.12.21</time><a href="#" data-open="request">新春お年玉企画のお知らせ</a></li>
+      <li><time>2026.12.14</time><span>【お知らせ】HPをリニューアルしました</span></li>
+      <li><time>2026.10.02</time><span>【制作】ラブパラ/敷島澪＆初瀬桃</span></li>
+      <li><time>2026.01.24</time><span>【制作】拍手喝采歌合/初瀬桃</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="win main-win" id="win-contact" data-title="CONTACT">
+  <div class="bar"><span>CONTACT - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+  <div class="body">
+    <h2>CONTACT</h2>
+    <p>ご依頼・ご相談は以下よりお願いいたします。相談・見積だけでも無料です（メール気が付きにくいのでXへDMお願いします）</p>
+    <h3>直接DMで相談</h3>
+    <p>
+      <a class="btn" href="https://x.com/NiRo_Cam" target="_blank" rel="noopener noreferrer">X (Twitter) DM</a>
+      <button class="btn sub" id="copy-email">Emailをコピー</button>
+      <span id="copy-email-status" style="display:none">Copied!</span>
+    </p>
+    <h3>サイトで依頼</h3>
+    <p>
+      <a class="btn sub" href="https://coconala.com/users/4886080" target="_blank" rel="noopener noreferrer">coconala</a>
+      <a class="btn sub" href="https://skima.jp/profile?id=540716" target="_blank" rel="noopener noreferrer">SKIMA</a>
+      <a class="btn sub" href="https://tsunagu.cloud/users/FoXire2569" target="_blank" rel="noopener noreferrer">つなぐ</a>
+      <a class="btn sub" href="https://potofu.me/foxire" target="_blank" rel="noopener noreferrer">POTOFU</a>
+    </p>
+    <h3>相談テンプレート（コピーしてお使いください）</h3>
+    <textarea id="consult-template-text" rows="6" readonly>・チャンネル名／URL：
+・配信アーカイブURL：
+・切り抜きたい場面（時刻 or おまかせ）：
+・希望本数：
+・希望納期：
+・その他要望：</textarea>
+    <p><button class="btn" id="copy-template">テンプレートをコピー</button>
+    <span id="copy-template-status" style="display:none">Copied!</span></p>
+    <p>Since 2023.04 ／ Visualizing Your Sound. ／ © 2026 FoXire</p>
+  </div>
+</section>
+
+<button id="hiyori" aria-label="狐伽火和">
+  <div id="bubble">ファイルを押してみるのじゃ！</div>
+  <img src="data:image/png;base64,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" alt="狐伽火和（ドット絵）">
+</button>
+
+<div id="desklogo" aria-hidden="true"><div class="t">FoXire</div><div class="s">VISUALIZING YOUR SOUND.</div></div>
+
+<div id="timeline" aria-hidden="true">
+  <div class="thead"><span>V1 映像</span><span>A1 音声</span></div>
+  <div class="track v">
+    <div class="clip" style="flex:3;background:#ffb3d1">MV</div>
+    <div class="clip" style="flex:2;background:#c9a7ff">Shorts</div>
+    <div class="clip" style="flex:2.4;background:#bdeaff">LIVE</div>
+    <div class="clip" style="flex:1.6;background:#c8f7dc">テロップ</div>
+    <div class="clip" style="flex:2;background:#ffe59a">サムネ</div>
+  </div>
+  <div class="track a">
+    <div class="clip" style="flex:4;background:#a8d8ff">BGM</div>
+    <div class="clip" style="flex:1.2;background:#ffc2dd">SE</div>
+    <div class="clip" style="flex:3;background:#d9c8ff">ボーカル</div>
+    <div class="clip" style="flex:1.4;background:#b8f1dd">SE</div>
+  </div>
+  <div id="playhead"></div>
+</div>
+
+<footer id="taskbar">
+  <button id="start">♡ FoXire OS</button>
+  <span id="tabs" style="display:contents"></span>
+  <span id="clock">DAY 1</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var zTop=20, openWins={};
+  var bubble=document.getElementById('bubble');
+  var defaultSay='ファイルを押してみるのじゃ！';
+  var lines=['依頼受付中なのじゃ♡','WORKSで実績が見られるのじゃ！','新春お年玉企画、1月いっぱいじゃ！','新人VTuberさん、応援してるのじゃ！'];
+  var lineIdx=0;
+
+  // floating motifs
+  var syms=['★','♡','☾','×'];
+  for(var i=0;i<26;i++){
+    var s=document.createElement('span');
+    s.className='floaty'; s.textContent=syms[i%4];
+    s.style.left=(Math.random()*96)+'vw';
+    s.style.top=(Math.random()*86)+'vh';
+    s.style.fontSize=(14+Math.random()*22)+'px';
+    s.style.animationDelay=(-Math.random()*7)+'s';
+    s.style.color=['#ff8fb8','#c9a7ff','#8fd0ff','#ffc2dd'][i%4];
+    document.body.appendChild(s);
+  }
+
+  function refreshState(){
+    var anyMain=Object.keys(openWins).some(function(id){return document.getElementById(id).classList.contains('main-win')});
+    document.body.classList.toggle('window-open',anyMain);
+    renderTabs();
+  }
+  function renderTabs(){
+    var tabs=document.getElementById('tabs'); tabs.innerHTML='';
+    Object.keys(openWins).forEach(function(id){
+      var w=document.getElementById(id);
+      var b=document.createElement('button');
+      b.className='tab'+(w.style.zIndex==zTop?' active':'');
+      b.textContent=w.dataset.title;
+      b.onclick=function(){focusWin(w)};
+      tabs.appendChild(b);
+    });
+  }
+  function focusWin(w){ w.style.zIndex=++zTop; renderTabs(); }
+  function openWin(name){
+    var w=document.getElementById('win-'+name);
+    if(!w)return;
+    w.classList.add('open'); openWins[w.id]=true; focusWin(w); refreshState();
+    if(w.classList.contains('main-win') && location.hash!=='#'+name){
+      history.replaceState(null,'','#'+name);
+    }
+  }
+  function closeWin(w){
+    w.classList.remove('open'); delete openWins[w.id]; refreshState();
+    if(w.classList.contains('main-win') && location.hash==='#'+w.id.replace('win-','')){
+      history.replaceState(null,'',' ');
+    }
+  }
+  document.querySelectorAll('[data-open]').forEach(function(el){
+    el.addEventListener('click',function(e){e.preventDefault();openWin(el.dataset.open)});
+    var say=el.dataset.say;
+    if(say){
+      el.addEventListener('mouseenter',function(){bubble.textContent=say});
+      el.addEventListener('focus',function(){bubble.textContent=say});
+      el.addEventListener('mouseleave',function(){bubble.textContent=defaultSay});
+    }
+  });
+  document.querySelectorAll('.win').forEach(function(w){
+    w.addEventListener('pointerdown',function(){focusWin(w)});
+    w.querySelectorAll('[data-close]').forEach(function(b){
+      b.addEventListener('click',function(e){e.stopPropagation();closeWin(w)});
+    });
+    // drag by title bar
+    var bar=w.querySelector('.bar'), drag=null;
+    bar.addEventListener('pointerdown',function(e){
+      if(e.target.closest('button')||window.innerWidth<=760)return;
+      var r=w.getBoundingClientRect();
+      w.style.left=r.left+'px'; w.style.top=r.top+'px'; w.style.right='auto'; w.style.bottom='auto'; w.style.transform='none';
+      drag={dx:e.clientX-r.left,dy:e.clientY-r.top};
+      bar.setPointerCapture(e.pointerId);
+    });
+    bar.addEventListener('pointermove',function(e){
+      if(!drag)return;
+      w.style.left=Math.min(Math.max(e.clientX-drag.dx,-w.offsetWidth+90),window.innerWidth-70)+'px';
+      w.style.top=Math.min(Math.max(e.clientY-drag.dy,0),window.innerHeight-90)+'px';
+    });
+    bar.addEventListener('pointerup',function(){drag=null});
+  });
+  document.getElementById('hiyori').addEventListener('click',function(){
+    bubble.textContent=lines[lineIdx++%lines.length];
+  });
+  document.getElementById('start').addEventListener('click',function(){
+    bubble.textContent='アイコンから開くのじゃ！ REQUESTがおすすめじゃ♡';
+  });
+
+  // works filter (TYPE x PLAN, AND)
+  var cur={type:'all',plan:'all'};
+  document.querySelectorAll('.filters').forEach(function(group){
+    group.querySelectorAll('.fbtn').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        group.querySelectorAll('.fbtn').forEach(function(b){b.classList.remove('active')});
+        btn.classList.add('active');
+        cur[group.dataset.group]=btn.dataset.val;
+        document.querySelectorAll('.work-item').forEach(function(item){
+          var okType=cur.type==='all'||item.dataset.type.split(' ').indexOf(cur.type)>=0;
+          var okPlan=cur.plan==='all'||item.dataset.plan===cur.plan;
+          item.classList.toggle('hidden',!(okType&&okPlan));
+        });
+      });
+    });
+  });
+
+  // copy helpers
+  function copyText(text,statusId){
+    var st=document.getElementById(statusId);
+    function done(){st.style.display='inline';setTimeout(function(){st.style.display='none'},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback()});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+      ta.select();document.execCommand('copy');ta.remove();done();
+    }
+  }
+  document.getElementById('copy-email').addEventListener('click',function(){copyText('foxire.editor@gmail.com','copy-email-status')});
+  document.getElementById('copy-template').addEventListener('click',function(){
+    copyText(document.getElementById('consult-template-text').value,'copy-template-status');
+  });
+
+  // clock + calendar
+  function tick(){
+    var d=new Date();
+    document.getElementById('clock').textContent='DAY 1　'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+
+      String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    document.getElementById('cal-ym').textContent=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0');
+    document.getElementById('cal-d').textContent=d.getDate();
+  }
+  tick(); setInterval(tick,30000);
+
+  // initial windows: mini windows on desktop, hash window if given
+  if(window.innerWidth>760){
+    ['taskmanager','internet','calendar','chat'].forEach(openWin);
+  }
+  var hash=location.hash.replace('#','');
+  if(['works','request','creator','topics','contact'].indexOf(hash)>=0) openWin(hash);
+  window.addEventListener('hashchange',function(){
+    var h=location.hash.replace('#','');
+    if(['works','request','creator','topics','contact'].indexOf(h)>=0) openWin(h);
+  });
+})();
+// boot screen: short (~1.4s), click to skip
+(function(){
+  var boot=document.getElementById('boot'),fill=document.getElementById('bootfill'),pct=document.getElementById('bootpct');
+  if(!boot) return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DURATION=reduced?250:1400, start=null, finished=false;
+  function finish(){ if(finished) return; finished=true; fill.style.width='100%'; pct.textContent='100%';
+    setTimeout(function(){ boot.classList.add('done'); setTimeout(function(){ boot.remove(); },400); },120); }
+  function step(ts){ if(finished) return; if(!start) start=ts;
+    var p=Math.min(1,(ts-start)/DURATION);
+    var eased=1-Math.pow(1-p,2);
+    fill.style.width=(eased*100)+'%'; pct.textContent=Math.floor(eased*100)+'%';
+    if(p<1) requestAnimationFrame(step); else finish(); }
+  boot.addEventListener('click',finish);
+  requestAnimationFrame(step);
+  setTimeout(finish,DURATION+600);
+})();
+</script>
+</body>
+</html>
