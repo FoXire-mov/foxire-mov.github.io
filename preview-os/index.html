@@ -148,10 +148,10 @@ dt{font-weight:900;color:var(--purple)}
 #playhead{position:absolute;top:0;bottom:0;width:3px;background:#ff5c9e;box-shadow:0 0 8px #ffb3d1;animation:play 14s linear infinite}
 #playhead:before{content:"▼";position:absolute;top:-2px;left:-6px;font-size:11px;color:#ff5c9e}
 @keyframes play{from{left:64px}to{left:calc(100% - 14px)}}
-#desklogo{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:0;text-align:center;pointer-events:none;opacity:.55}
+#desklogo{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);z-index:0;text-align:center;pointer-events:none;opacity:.55}
 #desklogo .t{font-size:clamp(20px,3.4vw,34px);font-weight:900;letter-spacing:.08em;color:rgba(138,107,184,.85);text-shadow:2px 2px 0 rgba(255,211,230,.9)}
 #desklogo .s{font-size:11px;font-weight:900;letter-spacing:.34em;color:rgba(229,106,160,.9)}
-@media (max-width:760px){#timeline{display:none}#desklogo{top:46%}}
+@media (max-width:760px){#timeline{display:none}#desklogo{bottom:118px}}
 </style>
 </head>
 <body>
@@ -596,6 +596,7 @@ dt{font-weight:900;color:var(--purple)}
   if(window.innerWidth>760){
     ['taskmanager','internet','calendar','chat'].forEach(openWin);
   }
+  openWin('topics');
   var hash=location.hash.replace('#','');
   if(['works','request','creator','topics','contact'].indexOf(hash)>=0) openWin(hash);
   window.addEventListener('hashchange',function(){
