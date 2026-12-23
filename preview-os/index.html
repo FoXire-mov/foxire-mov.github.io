@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="映像制作 FoXireの公式ホームページ。VTuber・歌ってみたMVなどの映像制作実績とご依頼案内。">
 <link rel="icon" href="../images/HPlogo.png">
-
-<title>FoXire OS | Creative Video Production</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+
+<title>FoXire OS | Creative Video Production</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#6b5b7a;--lav:#d9c8ff;--lav2:#e7dcff;--pink:#ffd3e6;--pink2:#ffb3d1;--accent:#e56aa0;--purple:#8a6bb8}
@@ -153,8 +153,9 @@ dt{font-weight:900;color:var(--purple)}
 #desklogo .s{font-size:11px;font-weight:900;letter-spacing:.34em;color:rgba(229,106,160,.9)}
 @media (max-width:760px){#timeline{display:none}#desklogo{bottom:118px}}
 /* plan diagnosis */
-#diag{text-align:center;padding:8px 4px 4px}
-#diag .folder{font-size:92px;line-height:1;background:none;border:0;cursor:pointer;animation:pixelbob 1.1s steps(2,jump-none) infinite;filter:drop-shadow(6px 6px 0 rgba(255,211,230,.9))}
+#win-diagnosis{left:190px;top:48vh;width:min(680px,calc(100vw - 360px))}
+#diag{text-align:center;padding:14px 4px 8px}
+#diag .folder{font-size:128px;line-height:1;background:none;border:0;cursor:pointer;animation:pixelbob 1.1s steps(2,jump-none) infinite;filter:drop-shadow(6px 6px 0 rgba(255,211,230,.9))}
 #diag .q{font-family:"DotGothic16",sans-serif;font-size:clamp(18px,3vw,24px);line-height:1.7;color:var(--ink);margin:10px 0}
 #diag .guide{font-size:13px;font-weight:900;color:var(--accent)}
 #diag .choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
@@ -190,7 +191,7 @@ dt{font-weight:900;color:var(--purple)}
   <button class="icon req" data-open="request" data-say="依頼はこちらじゃ！ 料金と相談方法をまとめたのじゃ。"><span class="app">♡</span><span>料金・依頼</span></button>
   <button class="icon" data-open="creator" data-say="FoXireと火和の紹介じゃ。"><span class="app">狐</span><span>制作者紹介</span></button>
   <button class="icon" data-open="topics" data-say="お知らせ一覧じゃ。企画もここじゃ。"><span class="app">★</span><span>お知らせ</span></button>
-  <button class="icon" data-open="contact" data-say="相談はここからじゃ。気軽にどうぞなのじゃ。"><span class="app">✉</span><span>相談・連絡</span></button>
+  <button class="icon" data-open="contact" data-say="相談はここからじゃ。気軽にどうぞなのじゃ。"><span class="app">✉</span><span>お問合せ</span></button>
   <button class="icon" data-open="diagnosis" data-say="料金診断じゃ！ 質問に答えるだけでプランが分かるのじゃ。"><span class="app">📁</span><span>料金診断</span></button>
 </nav>
 
@@ -308,7 +309,7 @@ dt{font-weight:900;color:var(--purple)}
       MV制作（LIGHT相当）<span class="hl">無料</span>…先着2名様まで<br>
       Shorts編集 <span class="hl">¥1,000</span>（通常¥3,000）…先着10名様まで</p>
       <p>※いずれも修正2回まで。納品時期はご相談ください。<br>
-      ※応募はXのDMまたは「相談・連絡」から。定員に達し次第終了します。<br>
+      ※応募はXのDMまたは「お問合せ」から。定員に達し次第終了します。<br>
       ※応募条件：Xで <a href="https://x.com/FoXire_Editor" target="_blank" rel="noopener noreferrer">@FoXire_Editor</a> と <a href="https://x.com/NiRo_Cam" target="_blank" rel="noopener noreferrer">@NiRo_Cam</a> の両方をフォロー＋告知ポストをRP（リポスト）してください。<br>
       ※完成動画を実績としてHP・Xで紹介させていただくことが条件です。<br>
       ※初回10%OFF特典との併用はできません。</p>
@@ -361,7 +362,7 @@ dt{font-weight:900;color:var(--purple)}
       <dt>03 制作・確認</dt><dd>必要な物すべて揃い次第進めていきますので忘れずにお願いします（歌詞の共有忘れ、動画内のクレジット表記名について忘れる方多いです）</dd>
       <dt>04 納品</dt><dd>完成したデータをギガファイル便でお送ります。双方問題なければお支払いにいたします（初回ご依頼のみ、ウォーターマーク入り動画をお渡ししてお支払い確認後に納品いたします）</dd>
     </dl>
-    <p><button class="btn" data-open="contact">相談・連絡を開く</button></p>
+    <p><button class="btn" data-open="contact">お問合せを開く</button></p>
   </div>
 </section>
 
@@ -410,10 +411,10 @@ dt{font-weight:900;color:var(--purple)}
 </section>
 
 <!-- CONTACT -->
-<section class="win main-win" id="win-contact" data-title="相談・連絡">
-  <div class="bar"><span>相談・連絡 - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+<section class="win main-win" id="win-contact" data-title="お問合せ">
+  <div class="bar"><span>お問合せ - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
   <div class="body">
-    <h2>相談・連絡</h2>
+    <h2>お問合せ</h2>
     <p>ご依頼・ご相談は以下よりお願いいたします。相談・見積だけでも無料です（メール気が付きにくいのでXへDMお願いします）</p>
     <h3>直接DMで相談</h3>
     <p>
@@ -661,7 +662,7 @@ dt{font-weight:900;color:var(--purple)}
         +'<div class="result-price">'+r.price+'</div>'
         +'<div class="result-note">'+r.note+'</div>'
         +'<div class="choices">'
-        +'<button class="choice yes" data-open="contact">相談・連絡を開く</button>'
+        +'<button class="choice yes" data-open="contact">お問合せを開く</button>'
         +'<button class="choice" data-open="works">実績を見る</button>'
         +'<button class="choice" id="diag-retry">もう一度診断</button>'
         +'</div>';
