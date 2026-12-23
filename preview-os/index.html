@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="映像制作 FoXireの公式ホームページ。VTuber・歌ってみたMVなどの映像制作実績とご依頼案内。">
 <link rel="icon" href="../images/HPlogo.png">
-
-<title>FoXire OS | Creative Video Production</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+
+<title>FoXire OS | Creative Video Production</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#6b5b7a;--lav:#d9c8ff;--lav2:#e7dcff;--pink:#ffd3e6;--pink2:#ffb3d1;--accent:#e56aa0;--purple:#8a6bb8}
@@ -36,7 +36,7 @@ body.window-open .floaty{opacity:.35}
 .icon .app{width:46px;height:46px;margin:0 auto 4px;border:2px solid var(--lav);border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px;background:#fff;box-shadow:3px 3px 0 #f3d9ff;color:#b388d9}
 .icon.req .app{background:var(--pink);color:var(--accent);border-color:var(--pink2);animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.icon span{font-size:10px;font-weight:900;background:rgba(255,255,255,.9);padding:1px 6px;border-radius:5px;letter-spacing:.05em}
+.icon span{font-size:11px;font-weight:900;background:rgba(255,255,255,.9);padding:1px 6px;border-radius:5px;letter-spacing:.02em;white-space:nowrap}
 /* windows */
 .win{position:fixed;background:rgba(255,255,255,.97);border:2px solid var(--lav);border-radius:14px;box-shadow:10px 10px 0 rgba(217,200,255,.55);display:none;flex-direction:column;overflow:hidden;max-height:calc(100dvh - 70px)}
 .win.open{display:flex;animation:pop .18s ease-out}
@@ -173,15 +173,15 @@ dt{font-weight:900;color:var(--purple)}
 <div class="lightbar b2" aria-hidden="true"></div>
 
 <nav id="icons" aria-label="デスクトップアイコン">
-  <button class="icon" data-open="works" data-say="今までの実績じゃ！ プラン別にも見られるのじゃ。"><span class="app">▶</span><span>WORKS</span></button>
-  <button class="icon req" data-open="request" data-say="依頼はこちらじゃ！ 料金と相談方法をまとめたのじゃ。"><span class="app">♡</span><span>REQUEST</span></button>
-  <button class="icon" data-open="creator" data-say="FoXireと火和の紹介じゃ。"><span class="app">狐</span><span>CREATOR</span></button>
-  <button class="icon" data-open="topics" data-say="お知らせ一覧じゃ。企画もここじゃ。"><span class="app">★</span><span>TOPICS</span></button>
-  <button class="icon" data-open="contact" data-say="相談はここからじゃ。気軽にどうぞなのじゃ。"><span class="app">✉</span><span>CONTACT</span></button>
+  <button class="icon" data-open="works" data-say="今までの実績じゃ！ プラン別にも見られるのじゃ。"><span class="app">▶</span><span>実績</span></button>
+  <button class="icon req" data-open="request" data-say="依頼はこちらじゃ！ 料金と相談方法をまとめたのじゃ。"><span class="app">♡</span><span>料金・依頼</span></button>
+  <button class="icon" data-open="creator" data-say="FoXireと火和の紹介じゃ。"><span class="app">狐</span><span>制作者紹介</span></button>
+  <button class="icon" data-open="topics" data-say="お知らせ一覧じゃ。企画もここじゃ。"><span class="app">★</span><span>お知らせ</span></button>
+  <button class="icon" data-open="contact" data-say="相談はここからじゃ。気軽にどうぞなのじゃ。"><span class="app">✉</span><span>相談・連絡</span></button>
 </nav>
 
 <button id="note" data-open="request" data-say="新春お年玉企画じゃ！ 1月いっぱい受付なのじゃ。">
-  <b>★ TOPICS付箋</b><br>新春お年玉企画<br>2027.01.01–01.31<br>MV制作 無料…先着2名<br>Shorts編集 ¥1,000…先着10名
+  <b>★ お知らせ付箋</b><br>新春お年玉企画<br>2027.01.01–01.31<br>MV制作 無料…先着2名<br>Shorts編集 ¥1,000…先着10名
 </button>
 
 <!-- mini windows -->
@@ -193,7 +193,7 @@ dt{font-weight:900;color:var(--purple)}
 </section>
 <section class="win mini" id="win-internet" data-title="Internet!">
   <div class="bar"><span>Internet!</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
-  <div class="body"><b>FoXire</b> @NiRo_Cam<br>動画編集の依頼受付中♡<br>実績はWORKSフォルダへ▶<br>
+  <div class="body"><b>FoXire</b> @NiRo_Cam<br>動画編集の依頼受付中♡<br>実績は「実績」フォルダへ▶<br>
   <a class="btn sub" href="https://x.com/NiRo_Cam" target="_blank" rel="noopener noreferrer">Xを見る</a></div>
 </section>
 <section class="win mini" id="win-calendar" data-title="Calendar">
@@ -204,17 +204,17 @@ dt{font-weight:900;color:var(--purple)}
   <div class="bar"><span>Chat - 火和</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
   <div class="body">
     <div class="msg">依頼したいんだけど…</div>
-    <div class="msg me">REQUESTを開くのじゃ！</div>
+    <div class="msg me">「料金・依頼」を開くのじゃ！</div>
     <div class="msg">料金も見られる？</div>
     <div class="msg me">プランごとに書いてあるのじゃ♡</div>
   </div>
 </section>
 
 <!-- WORKS -->
-<section class="win main-win" id="win-works" data-title="WORKS">
-  <div class="bar"><span>WORKS - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+<section class="win main-win" id="win-works" data-title="実績">
+  <div class="bar"><span>実績 - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
   <div class="body">
-    <h2>WORKS</h2>
+    <h2>実績</h2>
     <div class="filters" data-group="type"><span class="lbl">TYPE</span>
       <button class="fbtn active" data-val="all">ALL</button>
       <button class="fbtn" data-val="category-movie">MOVIE</button>
@@ -281,10 +281,10 @@ dt{font-weight:900;color:var(--purple)}
 </section>
 
 <!-- REQUEST -->
-<section class="win main-win" id="win-request" data-title="REQUEST">
-  <div class="bar"><span>REQUEST - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+<section class="win main-win" id="win-request" data-title="料金・依頼">
+  <div class="bar"><span>料金・依頼 - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
   <div class="body">
-    <h2>REQUEST</h2>
+    <h2>料金・依頼</h2>
     <p>楽曲の世界観を大切に映像を制作しています。個人様・法人様問わず、まずはお気軽にご相談ください。<br>イメージに近づけた映像を制作しますが内容によって難しい場合もございます。あらかじめご了承ください</p>
 
     <div class="offer">
@@ -294,7 +294,7 @@ dt{font-weight:900;color:var(--purple)}
       MV制作（LIGHT相当）<span class="hl">無料</span>…先着2名様まで<br>
       Shorts編集 <span class="hl">¥1,000</span>（通常¥3,000）…先着10名様まで</p>
       <p>※いずれも修正2回まで。納品時期はご相談ください。<br>
-      ※応募はXのDMまたはCONTACTから。定員に達し次第終了します。<br>
+      ※応募はXのDMまたは「相談・連絡」から。定員に達し次第終了します。<br>
       ※応募条件：Xで <a href="https://x.com/FoXire_Editor" target="_blank" rel="noopener noreferrer">@FoXire_Editor</a> と <a href="https://x.com/NiRo_Cam" target="_blank" rel="noopener noreferrer">@NiRo_Cam</a> の両方をフォロー＋告知ポストをRP（リポスト）してください。<br>
       ※完成動画を実績としてHP・Xで紹介させていただくことが条件です。<br>
       ※初回10%OFF特典との併用はできません。</p>
@@ -347,15 +347,15 @@ dt{font-weight:900;color:var(--purple)}
       <dt>03 制作・確認</dt><dd>必要な物すべて揃い次第進めていきますので忘れずにお願いします（歌詞の共有忘れ、動画内のクレジット表記名について忘れる方多いです）</dd>
       <dt>04 納品</dt><dd>完成したデータをギガファイル便でお送ります。双方問題なければお支払いにいたします（初回ご依頼のみ、ウォーターマーク入り動画をお渡ししてお支払い確認後に納品いたします）</dd>
     </dl>
-    <p><button class="btn" data-open="contact">CONTACTを開く</button></p>
+    <p><button class="btn" data-open="contact">相談・連絡を開く</button></p>
   </div>
 </section>
 
 <!-- CREATOR -->
-<section class="win main-win" id="win-creator" data-title="CREATOR">
-  <div class="bar"><span>CREATOR - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+<section class="win main-win" id="win-creator" data-title="制作者紹介">
+  <div class="bar"><span>制作者紹介 - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
   <div class="body">
-    <h2>CREATOR</h2>
+    <h2>制作者紹介</h2>
     <div class="creator-grid">
       <div class="creator-card">
         <img src="../images/image1.png" alt="FoXire">
@@ -373,8 +373,8 @@ dt{font-weight:900;color:var(--purple)}
         <a class="btn sub" href="https://x.com/FoXire_Editor" target="_blank" rel="noopener noreferrer">X</a>
       </div>
     </div>
-    <h3>REQUEST</h3>
-    <p>新人VTuberさんの「見つけてもらうきっかけ」を作る、配信切り抜き・Shorts編集のご依頼を受け付けています。料金や制作の流れはREQUESTへどうぞ。</p>
+    <h3>料金・依頼</h3>
+    <p>新人VTuberさんの「見つけてもらうきっかけ」を作る、配信切り抜き・Shorts編集のご依頼を受け付けています。料金や制作の流れは「料金・依頼」へどうぞ。</p>
     <p><button class="btn" data-open="request">切り抜き・Shorts編集を依頼する</button></p>
     <h3>HISTORY</h3>
     <dl><dt>2026.01</dt><dd>公式HP 公開</dd><dt>2025.11</dt><dd>狐伽火和 下界降臨</dd><dt>2023.04</dt><dd>FoXire 活動開始</dd></dl>
@@ -382,10 +382,10 @@ dt{font-weight:900;color:var(--purple)}
 </section>
 
 <!-- TOPICS -->
-<section class="win main-win" id="win-topics" data-title="TOPICS">
-  <div class="bar"><span>TOPICS - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+<section class="win main-win" id="win-topics" data-title="お知らせ">
+  <div class="bar"><span>お知らせ - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
   <div class="body">
-    <h2>TOPICS</h2>
+    <h2>お知らせ</h2>
     <ul class="topics-list">
       <li><time>2026.12.21</time><a href="#" data-open="request">新春お年玉企画のお知らせ</a></li>
       <li><time>2026.12.14</time><span>【お知らせ】HPをリニューアルしました</span></li>
@@ -396,10 +396,10 @@ dt{font-weight:900;color:var(--purple)}
 </section>
 
 <!-- CONTACT -->
-<section class="win main-win" id="win-contact" data-title="CONTACT">
-  <div class="bar"><span>CONTACT - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
+<section class="win main-win" id="win-contact" data-title="相談・連絡">
+  <div class="bar"><span>相談・連絡 - FoXire OS</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
   <div class="body">
-    <h2>CONTACT</h2>
+    <h2>相談・連絡</h2>
     <p>ご依頼・ご相談は以下よりお願いいたします。相談・見積だけでも無料です（メール気が付きにくいのでXへDMお願いします）</p>
     <h3>直接DMで相談</h3>
     <p>
@@ -464,7 +464,7 @@ dt{font-weight:900;color:var(--purple)}
   var zTop=20, openWins={};
   var bubble=document.getElementById('bubble');
   var defaultSay='ファイルを押してみるのじゃ！';
-  var lines=['依頼受付中なのじゃ♡','WORKSで実績が見られるのじゃ！','新春お年玉企画、1月いっぱいじゃ！','新人VTuberさん、応援してるのじゃ！'];
+  var lines=['依頼受付中なのじゃ♡','「実績」で今までの動画が見られるのじゃ！','新春お年玉企画、1月いっぱいじゃ！','新人VTuberさん、応援してるのじゃ！'];
   var lineIdx=0;
 
   // floating motifs
@@ -545,7 +545,7 @@ dt{font-weight:900;color:var(--purple)}
     bubble.textContent=lines[lineIdx++%lines.length];
   });
   document.getElementById('start').addEventListener('click',function(){
-    bubble.textContent='アイコンから開くのじゃ！ REQUESTがおすすめじゃ♡';
+    bubble.textContent='アイコンから開くのじゃ！ 「料金・依頼」がおすすめじゃ♡';
   });
 
   // works filter (TYPE x PLAN, AND)
