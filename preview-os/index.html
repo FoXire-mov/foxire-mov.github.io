@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="映像制作 FoXireの公式ホームページ。VTuber・歌ってみたMVなどの映像制作実績とご依頼案内。">
 <link rel="icon" href="../images/HPlogo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 
 <title>FoXire OS | Creative Video Production</title>
 <style>
@@ -19,8 +16,8 @@ a,button{cursor:url("assets/cursor-hiyori.svg") 6 4,pointer}
 input,textarea,select{cursor:auto}
 /* wallpaper */
 #wallpaper{position:fixed;inset:0;background:repeating-linear-gradient(45deg,#ffeef7 0 30px,#e8f6ff 30px 60px);transition:filter .6s}
-#wallpaper video{width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.7) brightness(1.25) hue-rotate(-12deg)}
-#wallpaper .veil{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,238,247,.72),rgba(232,246,255,.62));transition:background .6s}
+#wallpaper video{width:100%;height:100%;object-fit:cover;opacity:.85;filter:saturate(.85) brightness(1.12) hue-rotate(-8deg)}
+#wallpaper .veil{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,238,247,.42),rgba(232,246,255,.34));transition:background .6s}
 body.window-open #wallpaper{filter:blur(7px) saturate(.75)}
 body.window-open #wallpaper .veil{background:linear-gradient(160deg,rgba(255,244,250,.9),rgba(238,248,255,.88))}
 body.window-open .floaty{opacity:.35}
@@ -38,7 +35,7 @@ body.window-open .floaty{opacity:.35}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .icon span{font-size:11px;font-weight:900;background:rgba(255,255,255,.9);padding:1px 6px;border-radius:5px;letter-spacing:.02em;white-space:nowrap}
 /* windows */
-.win{position:fixed;background:rgba(255,255,255,.97);border:2px solid var(--lav);border-radius:14px;box-shadow:10px 10px 0 rgba(217,200,255,.55);display:none;flex-direction:column;overflow:hidden;max-height:calc(100dvh - 70px)}
+.win{position:fixed;background:rgba(255,255,255,.97);border:2px solid var(--lav);border-radius:14px;box-shadow:10px 10px 0 rgba(217,200,255,.55);display:none;flex-direction:column;overflow:hidden;max-height:calc(100dvh - 150px)}
 .win.open{display:flex;animation:pop .18s ease-out}
 @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
 .bar{background:linear-gradient(90deg,var(--lav2),var(--pink));padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900;letter-spacing:.04em;flex:none;touch-action:none;user-select:none}
@@ -48,19 +45,19 @@ body.window-open .floaty{opacity:.35}
 .body{padding:18px;overflow:auto;font-size:14px;line-height:1.75}
 .body h2{margin:0 0 8px;font-size:26px;color:var(--purple);letter-spacing:.03em}
 .body h3{color:var(--purple)}
-.main-win{width:min(860px,calc(100vw - 300px));left:130px;top:44px}
+.main-win{width:min(860px,calc(100vw - 300px));left:130px;top:24px}
 .mini{width:230px}
 #win-taskmanager{right:16px;top:16px}
-#win-internet{right:44px;top:252px;transform:rotate(1.2deg)}
+#win-internet{right:16px;top:238px;transform:rotate(1.2deg)}
 #win-calendar{left:47%;top:16px;width:170px;transform:rotate(-2deg)}
-#win-chat{left:150px;bottom:64px;width:300px;transform:rotate(-1deg)}
+#win-chat{left:150px;bottom:110px;width:300px;transform:rotate(-1deg)}
 .meter{height:11px;background:#f1eaff;border:2px solid var(--lav2);border-radius:999px;margin:3px 0 9px;overflow:hidden}
 .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pink2),#c9a7ff)}
 .msg{background:#ffeef7;border:2px solid var(--pink);border-radius:12px;padding:6px 9px;margin:7px 0;font-size:13px}
 .msg.me{background:#e8f6ff;border-color:#cdeaff;margin-left:38px}
 .cal{text-align:center;font-weight:900}.cal b{font-size:34px;display:block;color:var(--accent)}
 /* sticky note */
-#note{position:fixed;right:16px;top:430px;width:210px;background:#fff8c9;color:#8a6d1f;padding:13px 15px;border:2px solid #ffe59a;border-radius:10px;box-shadow:7px 7px 0 rgba(255,229,154,.7);transform:rotate(2deg);z-index:6;font-size:12.5px;line-height:1.6;text-align:left;font:inherit}
+#note{position:fixed;right:16px;top:436px;width:210px;background:#fff8c9;color:#8a6d1f;padding:13px 15px;border:2px solid #ffe59a;border-radius:10px;box-shadow:7px 7px 0 rgba(255,229,154,.7);transform:rotate(2deg);z-index:6;font-size:12.5px;line-height:1.6;text-align:left;font:inherit}
 #note b{font-size:13.5px}
 /* hiyori */
 #hiyori{position:fixed;right:18px;bottom:100px;z-index:40;text-align:center;background:none;border:0;font:inherit;color:var(--ink)}
@@ -69,7 +66,8 @@ body.window-open .floaty{opacity:.35}
 @keyframes pixelbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 /* taskbar */
-#taskbar{position:fixed;left:0;right:0;bottom:0;height:50px;background:rgba(255,255,255,.93);border-top:2px solid var(--lav2);display:flex;align-items:center;gap:8px;padding:0 12px;z-index:50;font-size:12px;font-weight:900;overflow-x:auto;white-space:nowrap}
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:50px;background:rgba(255,255,255,.93);border-top:2px solid var(--lav2);display:flex;align-items:center;gap:8px;padding:0 12px;z-index:50;font-size:12px;font-weight:900;overflow:hidden;white-space:nowrap}
+#tabs{display:flex;gap:8px;overflow:hidden;flex:1 1 auto;min-width:0}
 #start{background:var(--pink);color:#a84d7d;border:2px solid var(--pink2);border-radius:9px;padding:6px 12px;font:inherit;font-weight:900;flex:none}
 .tab{background:#fff;border:2px solid var(--lav2);border-radius:9px;padding:5px 11px;font:inherit;font-weight:900;color:var(--ink);flex:none}
 .tab.active{background:var(--lav2)}
@@ -153,7 +151,7 @@ dt{font-weight:900;color:var(--purple)}
 #desklogo .s{font-size:11px;font-weight:900;letter-spacing:.34em;color:rgba(229,106,160,.9)}
 @media (max-width:760px){#timeline{display:none}#desklogo{bottom:118px}}
 /* plan diagnosis */
-#win-diagnosis{left:190px;top:48vh;width:min(620px,calc(100vw - 360px))}
+#win-diagnosis{left:190px;top:42vh;width:min(620px,calc(100vw - 360px));max-height:calc(58dvh - 110px)}
 #diag{text-align:center;padding:8px 4px 4px}
 #diag .folder{font-size:92px;line-height:1;background:none;border:0;cursor:pointer;animation:pixelbob 1.1s steps(2,jump-none) infinite;filter:drop-shadow(6px 6px 0 rgba(255,211,230,.9))}
 #diag .q{font-family:"DotGothic16",sans-serif;font-size:clamp(18px,3vw,24px);line-height:1.7;color:var(--ink);margin:10px 0}
@@ -171,6 +169,9 @@ dt{font-weight:900;color:var(--purple)}
 #diag-shortcut .l{display:inline-block;font-family:"DotGothic16",sans-serif;font-size:16px;font-weight:900;background:rgba(255,255,255,.92);border:2px solid var(--lav);border-radius:8px;padding:3px 14px;margin-top:6px}
 @media (max-width:760px){#diag-shortcut{top:63%}#diag-shortcut .f{font-size:88px}#win-diagnosis{left:8px;right:8px;top:104px;width:auto}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 </head>
 <body>
 <div id="boot" role="status" aria-label="起動中">
@@ -213,10 +214,6 @@ dt{font-weight:900;color:var(--purple)}
   <div class="bar"><span>Internet!</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
   <div class="body"><b>FoXire</b> @NiRo_Cam<br>動画編集の依頼受付中♡<br>実績は「実績」フォルダへ▶<br>
   <a class="btn sub" href="https://x.com/NiRo_Cam" target="_blank" rel="noopener noreferrer">Xを見る</a></div>
-</section>
-<section class="win mini" id="win-calendar" data-title="Calendar">
-  <div class="bar"><span>Calendar</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
-  <div class="body cal"><span id="cal-ym">2026.12</span><b id="cal-d">23</b>DAY 1</div>
 </section>
 <section class="win mini" id="win-chat" data-title="Chat - 火和">
   <div class="bar"><span>Chat - 火和</span><span class="btns"><button data-close aria-label="閉じる">×</button></span></div>
@@ -482,7 +479,7 @@ dt{font-weight:900;color:var(--purple)}
 
 <footer id="taskbar">
   <button id="start">♡ FoXire OS</button>
-  <span id="tabs" style="display:contents"></span>
+  <span id="tabs"></span>
   <span id="clock">DAY 1</span>
 </footer>
 
@@ -529,15 +526,9 @@ dt{font-weight:900;color:var(--purple)}
     var w=document.getElementById('win-'+name);
     if(!w)return;
     w.classList.add('open'); openWins[w.id]=true; focusWin(w); refreshState();
-    if(w.classList.contains('main-win') && location.hash!=='#'+name){
-      history.replaceState(null,'','#'+name);
-    }
   }
   function closeWin(w){
     w.classList.remove('open'); delete openWins[w.id]; refreshState();
-    if(w.classList.contains('main-win') && location.hash==='#'+w.id.replace('win-','')){
-      history.replaceState(null,'',' ');
-    }
   }
   document.querySelectorAll('[data-open]').forEach(function(el){
     el.addEventListener('click',function(e){e.preventDefault();openWin(el.dataset.open)});
@@ -615,14 +606,14 @@ dt{font-weight:900;color:var(--purple)}
     var d=new Date();
     document.getElementById('clock').textContent='DAY 1　'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+
       String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-    document.getElementById('cal-ym').textContent=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0');
-    document.getElementById('cal-d').textContent=d.getDate();
+    (document.getElementById('cal-ym')||{}).textContent=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0');
+    (document.getElementById('cal-d')||{}).textContent=d.getDate();
   }
   tick(); setInterval(tick,30000);
 
   // initial windows: mini windows on desktop, hash window if given
   if(window.innerWidth>760){
-    ['taskmanager','internet','calendar','chat'].forEach(openWin);
+    ['taskmanager','internet','chat'].forEach(openWin);
   }
   openWin('topics');
   var hash=location.hash.replace('#','');
